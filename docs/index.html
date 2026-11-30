@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PHP MVC Starter — Fatoni Green</title>
+<title>Fatoni Green — PHP MVC Starter</title>
 <meta name="description" content="PHP MVC starter พร้อม Tailwind admin UI — auth, RBAC, CSRF, CRUD template สำหรับสร้างระบบภายในองค์กรทุกประเภท">
 <link rel="stylesheet" href="css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,7 @@
       <div class="w-9 h-9 bg-primary-700 rounded-lg flex items-center justify-center">
         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
       </div>
-      <span class="font-bold text-gray-900">PHP MVC <span class="text-primary-700">Starter</span></span>
+      <span class="font-bold text-gray-900">Fatoni <span class="text-primary-700">Green</span></span>
     </div>
     <div class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
       <a href="#usecases" class="hover:text-primary-700">ใช้งานได้กับอะไร</a>
@@ -53,11 +53,11 @@
       PHP 7.4+ · SQLite · Tailwind CSS · Zero dependencies
     </div>
     <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900 leading-tight mb-5">
-      PHP MVC Starter<br class="hidden md:block"> <span class="text-primary-700">สำหรับทุกระบบหลังบ้าน</span>
+      Fatoni Green<br class="hidden md:block"> <span class="text-primary-700">เว็บ + หลังบ้าน ในชุดเดียว</span>
     </h1>
     <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto mb-10">
-      Admin UI + auth + CRUD สำเร็จรูป ไม่มี framework หนักๆ —
-      เอาไปต่อยอดเป็นระบบอะไรก็ได้ ตั้งแต่หลังบ้านองค์กรถึงเว็บธุรกิจ
+      PHP MVC starter พร้อมหน้าเว็บหน้าบ้าน + admin panel สำเร็จรูป —
+      login, RBAC, CRUD และดีไซน์พร้อมใช้ เอาไปต่อยอดเป็นระบบอะไรก็ได้
     </p>
     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
       <a href="https://github.com/nasmees/fatoni-green" target="_blank" rel="noopener"
@@ -194,8 +194,8 @@
         <div class="w-11 h-11 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
           <svg class="w-5 h-5 text-primary-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
         </div>
-        <h3 class="font-bold mb-1.5">Admin UI ครบชุด</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">Sidebar + mobile drawer, stat cards, filter bar, ตาราง + pagination, badges, flash messages — Tailwind + Noto Sans Thai</p>
+        <h3 class="font-bold mb-1.5">เว็บ + Admin ในชุดเดียว</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">หน้าแรกสำหรับผู้ใช้ทั่วไป (public layout) แยกจาก admin panel ที่มี sidebar — stat cards, filter, ตาราง + pagination, badges, flash messages</p>
       </div>
       <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg hover:border-primary-200 transition">
         <div class="w-11 h-11 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
@@ -248,8 +248,8 @@ php -S localhost:8000 -t .</code></pre>
     <div class="flex gap-5">
       <div class="flex-shrink-0 w-10 h-10 bg-primary-700 text-white rounded-full flex items-center justify-center font-bold">3</div>
       <div class="flex-1">
-        <h3 class="font-bold mb-2">Login และเริ่มสร้างโมดูล</h3>
-        <p class="text-sm text-gray-500 mb-2">เปิด <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">http://localhost:8000</code> — ระบบสร้าง database + admin ให้อัตโนมัติ</p>
+        <h3 class="font-bold mb-2">เปิดเว็บและเข้าสู่หลังบ้าน</h3>
+        <p class="text-sm text-gray-500 mb-2">เปิด <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">http://localhost:8000</code> — เห็นหน้าเว็บหน้าบ้านก่อน กด "เข้าสู่ระบบ" เพื่อเข้า admin (ระบบสร้าง database + admin ให้อัตโนมัติ)</p>
         <div class="bg-primary-50 border border-primary-200 rounded-lg p-4 text-sm">
           <p class="font-semibold text-primary-800 mb-1">บัญชีเริ่มต้น</p>
           <p class="font-mono text-primary-900">username: <b>admin</b> &nbsp;·&nbsp; password: <b>admin123</b></p>
@@ -281,11 +281,11 @@ php -S localhost:8000 -t .</code></pre>
 │   │   ├── DatabaseManager.php<span class="text-gray-500"># shared PDO singleton</span>
 │   │   ├── Model.php          <span class="text-gray-500"># base model (fillable CRUD)</span>
 │   │   └── helpers.php        <span class="text-gray-500"># url() e() csrf_field() ...</span>
-│   ├── controllers/           <span class="text-gray-500"># Auth · Dashboard · User</span>
+│   ├── controllers/           <span class="text-gray-500"># Home · Auth · Dashboard · User</span>
 │   ├── models/                <span class="text-gray-500"># User · AdminLog</span>
 │   └── views/
-│       ├── layouts/           <span class="text-gray-500"># app.php (sidebar) · guest.php</span>
-│       ├── auth/ dashboard/ users/
+│       ├── layouts/           <span class="text-gray-500"># public (เว็บ) · app (admin) · guest (login)</span>
+│       ├── home/ auth/ dashboard/ users/
 └── database/schema.sql</code></pre>
     </div>
 
@@ -309,9 +309,9 @@ php -S localhost:8000 -t .</code></pre>
       <div class="w-7 h-7 bg-primary-700 rounded flex items-center justify-center">
         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
       </div>
-      <span class="font-semibold text-white">PHP MVC Starter</span>
+      <span class="font-semibold text-white">Fatoni Green</span>
       <span class="text-gray-600">·</span>
-      <span class="text-sm">Fatoni Green</span>
+      <span class="text-sm">PHP MVC Starter</span>
     </div>
     <div class="flex items-center gap-5 text-sm">
       <a href="https://github.com/nasmees/fatoni-green" target="_blank" rel="noopener" class="hover:text-white transition">GitHub Repo</a>
