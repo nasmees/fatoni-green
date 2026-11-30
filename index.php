@@ -119,13 +119,22 @@ $router->post('/profile/avatar', function () {
 
 $router->notFound(function () {
     http_response_code(404);
-    echo '<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>404</title>'
-        . '<script src="https://cdn.tailwindcss.com"></script></head>'
-        . '<body class="min-h-screen flex items-center justify-center bg-gray-50">'
-        . '<div class="text-center"><h1 class="text-6xl font-bold text-gray-300">404</h1>'
-        . '<p class="text-gray-500 mt-2">ไม่พบหน้าที่ต้องการ</p>'
-        . '<a href="' . e(url('/dashboard')) . '" class="inline-block mt-4 text-primary-700 hover:underline">กลับหน้าหลัก</a>'
-        . '</div></body></html>';
+    echo '<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8">'
+        . '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
+        . '<title>404 — ไม่พบหน้าที่ต้องการ</title>'
+        . '<script src="https://cdn.tailwindcss.com"></script>'
+        . '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">'
+        . '<script>tailwind.config={theme:{extend:{colors:{primary:{50:"#f0f9f4",100:"#dcf2e7",200:"#b9e4d0",300:"#8dd3b4",400:"#5cb894",500:"#2f9c74",600:"#147a58",700:"#0B5D3B",800:"#094a2f",900:"#063a24",950:"#042a19"}}}}}</script>'
+        . '<style>body{font-family:"Noto Sans Thai",sans-serif}</style></head>'
+        . '<body class="min-h-screen bg-gradient-to-br from-primary-50 via-white to-primary-100 flex items-center justify-center p-4">'
+        . '<div class="text-center max-w-md">'
+        . '<div class="text-8xl font-extrabold text-primary-200 mb-2">404</div>'
+        . '<h1 class="text-2xl font-bold text-gray-800 mb-2">ไม่พบหน้าที่ต้องการ</h1>'
+        . '<p class="text-gray-500 text-sm mb-8">ลิงก์อาจหมดอายุ หรือหน้าถูกย้าย/ลบไปแล้ว</p>'
+        . '<div class="flex flex-col sm:flex-row gap-3 justify-center">'
+        . '<a href="' . e(url('/')) . '" class="bg-primary-700 hover:bg-primary-800 text-white font-medium px-6 py-2.5 rounded-lg transition text-sm">กลับหน้าแรก</a>'
+        . '<a href="' . e(url('/dashboard')) . '" class="border border-primary-700 text-primary-700 font-medium px-6 py-2.5 rounded-lg hover:bg-primary-50 transition text-sm">ไป Dashboard</a>'
+        . '</div></div></body></html>';
 });
 
 $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI'] ?? '/');
