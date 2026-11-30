@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auth & Security — Fatoni Green Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { primary: {
+      50:'#f0f9f4',100:'#dcf2e7',200:'#b9e4d0',300:'#8dd3b4',400:'#5cb894',
+      500:'#2f9c74',600:'#147a58',700:'#0B5D3B',800:'#094a2f',900:'#063a24',950:'#042a19' } },
+    fontFamily: { sans: ['Noto Sans Thai','sans-serif'], mono: ['JetBrains Mono','monospace'] }
+  }}
+}
+</script>
+<style>body{font-family:'Noto Sans Thai',sans-serif} pre code{font-family:'JetBrains Mono',monospace}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+<div class="flex min-h-screen">
+  <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-200 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="h-16 flex items-center gap-3 px-5 border-b border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-primary-700 rounded-lg flex items-center justify-center">
+          <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-bold text-gray-800">Fatoni <span class="text-primary-700">Docs</span></span>
+      </a>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="home" class="w-4 h-4"></i> ภาพรวม</a>
+      <a href="installation.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="download" class="w-4 h-4"></i> การติดตั้ง</a>
+      <a href="configuration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="settings" class="w-4 h-4"></i> การตั้งค่า</a>
+      <a href="modules.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="layout-grid" class="w-4 h-4"></i> โมดูล & หน้าเว็บ</a>
+      <a href="auth-security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-primary-50 text-primary-700"><i data-lucide="shield-check" class="w-4 h-4"></i> Auth & Security</a>
+      <a href="deployment.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="rocket" class="w-4 h-4"></i> Deploy</a>
+      <a href="testing.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="flask-conical" class="w-4 h-4"></i> Testing</a>
+    </nav>
+    <div class="p-3 border-t border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-500 hover:bg-gray-50 hover:text-gray-800"><i data-lucide="arrow-left" class="w-4 h-4"></i> กลับหน้า Landing</a>
+    </div>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+  <div class="flex-1 lg:pl-64">
+    <header class="h-16 bg-white border-b border-gray-200 flex items-center gap-4 px-4 lg:px-8 sticky top-0 z-30">
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100"><i data-lucide="menu" class="w-5 h-5 text-gray-600"></i></button>
+      <h1 class="text-lg font-semibold text-gray-800">Auth & Security</h1>
+    </header>
+    <main class="p-4 lg:p-8 max-w-4xl space-y-8">
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">ภาพรวมกลไกความปลอดภัย</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center mb-3"><i data-lucide="key-round" class="w-5 h-5 text-primary-700"></i></div>
+            <h3 class="font-bold text-sm">Session auth</h3>
+            <p class="text-xs text-gray-500 mt-1">password_hash, session_regenerate_id หลัง login, cookie httponly + samesite=Lax</p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center mb-3"><i data-lucide="timer" class="w-5 h-5 text-primary-700"></i></div>
+            <h3 class="font-bold text-sm">Rate limit login</h3>
+            <p class="text-xs text-gray-500 mt-1">ผิด 5 ครั้งใน 10 นาที → ล็อก 10 นาที (session-based)</p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center mb-3"><i data-lucide="mail-x" class="w-5 h-5 text-primary-700"></i></div>
+            <h3 class="font-bold text-sm">Password reset</h3>
+            <p class="text-xs text-gray-500 mt-1">token hash ใน DB, หมดอายุ 1 ชม., ใช้ครั้งเดียว, rate limit 3 ครั้ง/ชม.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center mb-3"><i data-lucide="shield" class="w-5 h-5 text-primary-700"></i></div>
+            <h3 class="font-bold text-sm">CSRF + RBAC + Audit</h3>
+            <p class="text-xs text-gray-500 mt-1">CSRF ทุก form, role admin/user, AdminLog บันทึก action สำคัญ</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Flow: Password Reset</h2>
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <ol class="space-y-3 text-sm">
+            <li class="flex gap-3"><span class="flex-shrink-0 w-6 h-6 bg-primary-700 text-white rounded-full flex items-center justify-center text-xs font-bold">1</span><span>user กรอกอีเมลที่ <code class="bg-gray-100 px-1 rounded text-xs">/forgot-password</code> (POST + CSRF)</span></li>
+            <li class="flex gap-3"><span class="flex-shrink-0 w-6 h-6 bg-primary-700 text-white rounded-full flex items-center justify-center text-xs font-bold">2</span><span>ระบบลบ token เก่าที่ยังไม่ใช้ของอีเมลนั้น, สร้าง token สุ่ม 32 bytes, เก็บ <code class="bg-gray-100 px-1 rounded text-xs">hash('sha256', token)</code> + <code class="bg-gray-100 px-1 rounded text-xs">expires_at = now+1h</code></span></li>
+            <li class="flex gap-3"><span class="flex-shrink-0 w-6 h-6 bg-primary-700 text-white rounded-full flex items-center justify-center text-xs font-bold">3</span><span>ส่งลิงก์ <code class="bg-gray-100 px-1 rounded text-xs">/reset-password?token=...</code> ทางอีเมลผ่าน <code class="bg-gray-100 px-1 rounded text-xs">Mailer</code> (fallback → logs/mail.log)</span></li>
+            <li class="flex gap-3"><span class="flex-shrink-0 w-6 h-6 bg-primary-700 text-white rounded-full flex items-center justify-center text-xs font-bold">4</span><span>user เปิดลิงก์ → ระบบเช็ค token hash + ยังไม่หมดอายุ + ยังไม่ใช้ → แสดงฟอร์มตั้งรหัสใหม่</span></li>
+            <li class="flex gap-3"><span class="flex-shrink-0 w-6 h-6 bg-primary-700 text-white rounded-full flex items-center justify-center text-xs font-bold">5</span><span>POST → update password_hash → mark <code class="bg-gray-100 px-1 rounded text-xs">used_at</code> (ใช้ครั้งเดียว) → redirect login</span></li>
+          </ol>
+          <div class="mt-4 bg-amber-50 border border-amber-200 rounded-lg p-3 text-xs text-amber-800">
+            response ของ /forgot-password แสดงข้อความเดียวกันเสมอ ไม่บอกว่าอีเมลมีในระบบหรือไม่ — กัน user enumeration
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Flow: Contact Form (public → admin)</h2>
+        <div class="bg-white rounded-xl border border-gray-200 p-6">
+          <ol class="space-y-3 text-sm">
+            <li class="flex gap-3"><span class="flex-shrink-0 w-6 h-6 bg-primary-700 text-white rounded-full flex items-center justify-center text-xs font-bold">1</span><span>ฟอร์มที่หน้าแรก POST ไป <code class="bg-gray-100 px-1 rounded text-xs">/contact</code> พร้อม CSRF token + honeypot field <code class="bg-gray-100 px-1 rounded text-xs">website</code> (ซ่อนจากคน)</span></li>
+            <li class="flex gap-3"><span class="flex-shrink-0 w-6 h-6 bg-primary-700 text-white rounded-full flex items-center justify-center text-xs font-bold">2</span><span>ถ้า honeypot มีค่า = บอท → ตอบ success ปลอมแต่ไม่บันทึก</span></li>
+            <li class="flex gap-3"><span class="flex-shrink-0 w-6 h-6 bg-primary-700 text-white rounded-full flex items-center justify-center text-xs font-bold">3</span><span>validate (name/message บังคับ, email format) → insert ลง <code class="bg-gray-100 px-1 rounded text-xs">contacts</code> พร้อม IP</span></li>
+            <li class="flex gap-3"><span class="flex-shrink-0 w-6 h-6 bg-primary-700 text-white rounded-full flex items-center justify-center text-xs font-bold">4</span><span>ส่งอีเมลแจ้ง admin (<code class="bg-gray-100 px-1 rounded text-xs">mail_to</code> หรือ email admin คนแรก) → flash success → redirect กลับ <code class="bg-gray-100 px-1 rounded text-xs">/#contact</code></span></li>
+            <li class="flex gap-3"><span class="flex-shrink-0 w-6 h-6 bg-primary-700 text-white rounded-full flex items-center justify-center text-xs font-bold">5</span><span>แอดมินดูที่ <code class="bg-gray-100 px-1 rounded text-xs">/contacts</code> — เปลี่ยนสถานะ ใหม่/อ่านแล้ว/ตอบแล้ว</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">CSRF — วิธีใช้</h2>
+        <pre class="bg-gray-900 text-gray-300 rounded-xl p-5 text-sm overflow-x-auto"><code>// ใน view (ทุก form POST)
+&lt;form method="POST" action="<?= e(url('/things')) ?&gt;"
+      <?= csrf_field() ?&gt;   &lt;!-- &lt;input type="hidden" name="_csrf" ...&gt; --&gt;
+
+// ใน controller POST handler — เรียกก่อนทำอะไรทั้งสิ้น
+$this-&gt;verifyCsrfOrAbort();   // fail → flash error + redirect กลับ</code></pre>
+        <p class="text-sm text-gray-500 mt-3">token เก็บใน <code class="bg-gray-100 px-1 rounded text-xs">$_SESSION['_csrf']</code> — ตรวจด้วย <code class="bg-gray-100 px-1 rounded text-xs">hash_equals</code> (กัน timing attack)</p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">RBAC — การจำกัดสิทธิ์</h2>
+        <pre class="bg-gray-900 text-gray-300 rounded-xl p-5 text-sm overflow-x-auto"><code>$this-&gt;requireAuth();        // ต้อง login (redirect /login ถ้าไม่ใช่)
+$this-&gt;requireAdmin();       // ต้อง role = 'admin' (redirect /dashboard ถ้าไม่ใช่)
+$this-&gt;requireRole(['admin','user']);  // role ที่กำหนด</code></pre>
+        <p class="text-sm text-gray-500 mt-3">role เก็บใน <code class="bg-gray-100 px-1 rounded text-xs">users.role</code> + session — controller เรียกเช็คทุก method ที่ต้องการป้องกัน</p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Audit Log — AdminLog::log()</h2>
+        <pre class="bg-gray-900 text-gray-300 rounded-xl p-5 text-sm overflow-x-auto"><code>AdminLog::log(
+    (int) $_SESSION['user_id'],  // admin_id (null = anonymous เช่น login_failed)
+    'user_create',               // action
+    'user',                      // target_type
+    $id,                         // target_id
+    'username123'                // note (optional)
+);</code></pre>
+        <p class="text-sm text-gray-500 mt-3">log ต้องไม่ทำให้ request พัง — wrap try/catch ในตัว ดูได้ที่ <code class="bg-gray-100 px-1 rounded text-xs">/logs</code> (admin only)</p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">File Upload — pattern ที่ปลอดภัย</h2>
+        <div class="bg-white rounded-xl border border-gray-200 p-5 text-sm text-gray-600 space-y-2">
+          <p>ดูตัวอย่างจริงที่ <code class="bg-gray-100 px-1 rounded text-xs">ProfileController::avatar()</code>:</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li>เช็ค <code class="bg-gray-100 px-1 rounded text-xs">$_FILES['avatar']['error']</code> ทุก code</li>
+            <li>จำกัดขนาด ≤ 2MB</li>
+            <li>ใช้ <code class="bg-gray-100 px-1 rounded text-xs">getimagesize()</code> ตรวจชนิดจริง — ไม่เชื่อ extension/MIME จาก client</li>
+            <li>whitelist: JPEG/PNG/GIF/WebP เท่านั้น</li>
+            <li>ชื่อไฟล์สุ่ม (<code class="bg-gray-100 px-1 rounded text-xs">u{id}_{random}.{ext}</code>) — กัน path traversal</li>
+            <li>เก็บใน <code class="bg-gray-100 px-1 rounded text-xs">uploads/</code> ที่มี .htaccess ปิด script execution</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Session & Cookie</h2>
+        <div class="bg-white rounded-xl border border-gray-200 p-5 text-sm text-gray-600 space-y-2">
+          <p>ตั้งใน <code class="bg-gray-100 px-1 rounded text-xs">bootstrap.php</code>: <code class="bg-gray-100 px-1 rounded text-xs">httponly=true</code>, <code class="bg-gray-100 px-1 rounded text-xs">samesite=Lax</code>, <code class="bg-gray-100 px-1 rounded text-xs">secure</code> อัตโนมัติถ้า HTTPS</p>
+          <p><code class="bg-gray-100 px-1 rounded text-xs">session_regenerate_id(true)</code> หลัง login สำเร็จ — กัน session fixation</p>
+          <p>logout ลบ session + cookie ทั้งหมด</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('-translate-x-full');
+  document.getElementById('overlay').classList.toggle('hidden');
+}
+lucide.createIcons();
+</script>
+</body>
+</html>

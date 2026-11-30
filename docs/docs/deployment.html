@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deploy — Fatoni Green Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { primary: {
+      50:'#f0f9f4',100:'#dcf2e7',200:'#b9e4d0',300:'#8dd3b4',400:'#5cb894',
+      500:'#2f9c74',600:'#147a58',700:'#0B5D3B',800:'#094a2f',900:'#063a24',950:'#042a19' } },
+    fontFamily: { sans: ['Noto Sans Thai','sans-serif'], mono: ['JetBrains Mono','monospace'] }
+  }}
+}
+</script>
+<style>body{font-family:'Noto Sans Thai',sans-serif} pre code{font-family:'JetBrains Mono',monospace}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+<div class="flex min-h-screen">
+  <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-200 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="h-16 flex items-center gap-3 px-5 border-b border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-primary-700 rounded-lg flex items-center justify-center">
+          <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-bold text-gray-800">Fatoni <span class="text-primary-700">Docs</span></span>
+      </a>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="home" class="w-4 h-4"></i> ภาพรวม</a>
+      <a href="installation.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="download" class="w-4 h-4"></i> การติดตั้ง</a>
+      <a href="configuration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="settings" class="w-4 h-4"></i> การตั้งค่า</a>
+      <a href="modules.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="layout-grid" class="w-4 h-4"></i> โมดูล & หน้าเว็บ</a>
+      <a href="auth-security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="shield-check" class="w-4 h-4"></i> Auth & Security</a>
+      <a href="deployment.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-primary-50 text-primary-700"><i data-lucide="rocket" class="w-4 h-4"></i> Deploy</a>
+      <a href="testing.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="flask-conical" class="w-4 h-4"></i> Testing</a>
+    </nav>
+    <div class="p-3 border-t border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-500 hover:bg-gray-50 hover:text-gray-800"><i data-lucide="arrow-left" class="w-4 h-4"></i> กลับหน้า Landing</a>
+    </div>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+  <div class="flex-1 lg:pl-64">
+    <header class="h-16 bg-white border-b border-gray-200 flex items-center gap-4 px-4 lg:px-8 sticky top-0 z-30">
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100"><i data-lucide="menu" class="w-5 h-5 text-gray-600"></i></button>
+      <h1 class="text-lg font-semibold text-gray-800">Deploy</h1>
+    </header>
+    <main class="p-4 lg:p-8 max-w-4xl space-y-8">
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Apache (แนะนำสำหรับ shared hosting/VPS)</h2>
+        <div class="bg-white rounded-xl border border-gray-200 p-5 space-y-3 text-sm text-gray-600">
+          <p>1. วางโฟลเดอร์ใน web root เช่น <code class="bg-gray-100 px-1 rounded text-xs">/var/www/html/myapp</code> หรือ <code class="bg-gray-100 px-1 rounded text-xs">public_html/myapp</code></p>
+          <p>2. เปิด <code class="bg-gray-100 px-1 rounded text-xs">mod_rewrite</code> — <code class="bg-gray-100 px-1 rounded text-xs">.htaccess</code> จัดการ route ทั้งหมดให้แล้ว</p>
+          <p>3. ถ้าเป็น subdomain/subfolder ให้เช็ค <code class="bg-gray-100 px-1 rounded text-xs">RewriteBase</code> ใน .htaccess (ดูหัวข้อ subfolder ด้านล่าง)</p>
+          <p>4. เปิด URL → ระบบสร้าง DB + admin ให้อัตโนมัติ</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Subfolder install</h2>
+        <div class="bg-white rounded-xl border border-gray-200 p-5 space-y-3 text-sm text-gray-600">
+          <p>ระบบ detect base path อัตโนมัติ — วางใน <code class="bg-gray-100 px-1 rounded text-xs">/myapp/</code> แล้วเปิด <code class="bg-gray-100 px-1 rounded text-xs">https://example.com/myapp/</code> ได้เลย</p>
+          <p>ถ้า .htaccess มีปัญหา (เช่น RewriteBase ผิด) แก้บรรทัด:</p>
+          <pre class="bg-gray-900 text-green-300 rounded-lg p-4 text-sm overflow-x-auto"><code>RewriteBase /myapp/</code></pre>
+          <p class="text-xs text-gray-400">ทุก URL ในระบบผ่าน <code class="bg-gray-100 px-1 rounded text-xs">url()</code> / <code class="bg-gray-100 px-1 rounded text-xs">asset()</code> เท่านั้น — ห้าม hardcode <code class="bg-gray-100 px-1 rounded text-xs">/login</code> ใน HTML</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">PHP built-in server (dev เท่านั้น)</h2>
+        <pre class="bg-gray-900 text-green-300 rounded-lg p-4 text-sm overflow-x-auto"><code>php -S localhost:8000 -t .</code></pre>
+        <p class="text-sm text-gray-500 mt-2">ไม่ควรใช้บน production — ไม่มี security headers, performance ต่ำ</p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Checklist ก่อน go-live</h2>
+        <div class="bg-white rounded-xl border border-gray-200 divide-y divide-gray-100">
+          <div class="p-4 flex items-start gap-3">
+            <i data-lucide="check-square" class="w-5 h-5 text-primary-700 flex-shrink-0 mt-0.5"></i>
+            <div class="text-sm"><p class="font-medium text-gray-800">เปลี่ยนรหัสผ่าน admin</p><p class="text-gray-500">admin/admin123 เป็นค่า default — เปลี่ยนทันทีที่หน้า /profile หรือ /users</p></div>
+          </div>
+          <div class="p-4 flex items-start gap-3">
+            <i data-lucide="check-square" class="w-5 h-5 text-primary-700 flex-shrink-0 mt-0.5"></i>
+            <div class="text-sm"><p class="font-medium text-gray-800">ตั้งค่า mail_to / mail_from</p><p class="text-gray-500">app/config/config.php — ถ้าไม่ตั้ง contact form จะไม่ส่งอีเมลแจ้ง</p></div>
+          </div>
+          <div class="p-4 flex items-start gap-3">
+            <i data-lucide="check-square" class="w-5 h-5 text-primary-700 flex-shrink-0 mt-0.5"></i>
+            <div class="text-sm"><p class="font-medium text-gray-800">ใช้ HTTPS</p><p class="text-gray-500">session cookie จะ set secure flag อัตโนมัติเมื่อ HTTPS — ควรบังคับ HTTPS ทั้งโดเมน</p></div>
+          </div>
+          <div class="p-4 flex items-start gap-3">
+            <i data-lucide="check-square" class="w-5 h-5 text-primary-700 flex-shrink-0 mt-0.5"></i>
+            <div class="text-sm"><p class="font-medium text-gray-800">ย้าย database ออกจาก web root</p><p class="text-gray-500">แก้ db_path ใน app/config/database.php → path ที่ไม่ถูก serve (เช่น /home/user/private/app.sqlite)</p></div>
+          </div>
+          <div class="p-4 flex items-start gap-3">
+            <i data-lucide="check-square" class="w-5 h-5 text-primary-700 flex-shrink-0 mt-0.5"></i>
+            <div class="text-sm"><p class="font-medium text-gray-800">เช็ค permissions</p><p class="text-gray-500">โฟลเดอร์ที่ต้องเขียนได้: database/, uploads/, logs/ — chmod 755 หรือ 775 ตาม host</p></div>
+          </div>
+          <div class="p-4 flex items-start gap-3">
+            <i data-lucide="check-square" class="w-5 h-5 text-primary-700 flex-shrink-0 mt-0.5"></i>
+            <div class="text-sm"><p class="font-medium text-gray-800">รัน tests</p><p class="text-gray-500">php tests/run.php — ยืนยันว่าไม่มีอะไรพังก่อน deploy</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Email บน production</h2>
+        <div class="bg-white rounded-xl border border-gray-200 p-5 text-sm text-gray-600 space-y-2">
+          <p><code class="bg-gray-100 px-1 rounded text-xs">mail()</code> ของ PHP บน shared hosting ส่วนใหญ่ใช้ได้ แต่ถ้าโดน spam ให้ตั้งค่า:</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li><code class="bg-gray-100 px-1 rounded text-xs">mail_from</code> เป็นอีเมลจริงของโดเมน (ไม่ใช่ example.com)</li>
+            <li>ตั้ง SPF/DKIM record ของโดเมน</li>
+            <li>หรือเปลี่ยน Mailer ให้ใช้ SMTP library (เช่น PHPMailer) แทน mail()</li>
+          </ul>
+          <p class="text-xs text-gray-400">ถ้า mail() ส่งไม่ได้ ระบบจะ fallback เขียนเนื้อเมลลง logs/mail.log — เช็คที่นั่นได้ว่า flow ทำงานครบ</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">ไฟล์ที่ไม่ควร commit / deploy</h2>
+        <pre class="bg-gray-900 text-gray-300 rounded-xl p-5 text-sm overflow-x-auto"><code>database/app.sqlite*    # database จริง — ไม่ commit (.gitignore แล้ว)
+uploads/avatars/*        # ไฟล์ user อัปโหลด — ไม่ commit
+logs/                   # logs — ไม่ commit
+vendor/                 # dependencies — ไม่มีในโปรเจกต์นี้</code></pre>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">อัปเดตเวอร์ชันใหม่</h2>
+        <div class="bg-white rounded-xl border border-gray-200 p-5 text-sm text-gray-600 space-y-2">
+          <p>ระบบมี lightweight migration ใน <code class="bg-gray-100 px-1 rounded text-xs">bootstrap.php</code> — ตาราง/column ใหม่จะถูกสร้างอัตโนมัติเมื่อ deploy:</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>อัปเดตโค้ด (git pull หรือ upload ไฟล์ใหม่)</li>
+            <li>เปิดเว็บ 1 ครั้ง — bootstrap จะรัน ensure-block</li>
+            <li>เช็ค <code class="bg-gray-100 px-1 rounded text-xs">logs/install_error.log</code> ถ้ามีปัญหา</li>
+          </ol>
+          <p class="text-xs text-gray-400">⚠️ ถ้าแก้ schema.sql มากๆ ควร backup database ก่อน deploy</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('-translate-x-full');
+  document.getElementById('overlay').classList.toggle('hidden');
+}
+lucide.createIcons();
+</script>
+</body>
+</html>

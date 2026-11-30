@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>การติดตั้ง — Fatoni Green Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { primary: {
+      50:'#f0f9f4',100:'#dcf2e7',200:'#b9e4d0',300:'#8dd3b4',400:'#5cb894',
+      500:'#2f9c74',600:'#147a58',700:'#0B5D3B',800:'#094a2f',900:'#063a24',950:'#042a19' } },
+    fontFamily: { sans: ['Noto Sans Thai','sans-serif'], mono: ['JetBrains Mono','monospace'] }
+  }}
+}
+</script>
+<style>body{font-family:'Noto Sans Thai',sans-serif} pre code{font-family:'JetBrains Mono',monospace}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+<div class="flex min-h-screen">
+  <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-200 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="h-16 flex items-center gap-3 px-5 border-b border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-primary-700 rounded-lg flex items-center justify-center">
+          <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-bold text-gray-800">Fatoni <span class="text-primary-700">Docs</span></span>
+      </a>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="home" class="w-4 h-4"></i> ภาพรวม</a>
+      <a href="installation.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-primary-50 text-primary-700"><i data-lucide="download" class="w-4 h-4"></i> การติดตั้ง</a>
+      <a href="configuration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="settings" class="w-4 h-4"></i> การตั้งค่า</a>
+      <a href="modules.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="layout-grid" class="w-4 h-4"></i> โมดูล & หน้าเว็บ</a>
+      <a href="auth-security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="shield-check" class="w-4 h-4"></i> Auth & Security</a>
+      <a href="deployment.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="rocket" class="w-4 h-4"></i> Deploy</a>
+      <a href="testing.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="flask-conical" class="w-4 h-4"></i> Testing</a>
+    </nav>
+    <div class="p-3 border-t border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-500 hover:bg-gray-50 hover:text-gray-800"><i data-lucide="arrow-left" class="w-4 h-4"></i> กลับหน้า Landing</a>
+    </div>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+  <div class="flex-1 lg:pl-64">
+    <header class="h-16 bg-white border-b border-gray-200 flex items-center gap-4 px-4 lg:px-8 sticky top-0 z-30">
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100"><i data-lucide="menu" class="w-5 h-5 text-gray-600"></i></button>
+      <h1 class="text-lg font-semibold text-gray-800">การติดตั้ง</h1>
+    </header>
+    <main class="p-4 lg:p-8 max-w-4xl space-y-8">
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">ความต้องการของระบบ</h2>
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+              <tr><th class="px-5 py-3 text-left">สิ่งที่ต้องมี</th><th class="px-5 py-3 text-left">เวอร์ชันขั้นต่ำ</th><th class="px-5 py-3 text-left">หมายเหตุ</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr><td class="px-5 py-3 font-medium">PHP</td><td class="px-5 py-3">7.4+ (แนะนำ 8.x)</td><td class="px-5 py-3 text-gray-500">ทดสอบกับ PHP 8.3</td></tr>
+              <tr><td class="px-5 py-3 font-medium">pdo_sqlite</td><td class="px-5 py-3">—</td><td class="px-5 py-3 text-gray-500">extension ที่ต้องเปิดใน php.ini</td></tr>
+              <tr><td class="px-5 py-3 font-medium">mbstring</td><td class="px-5 py-3">—</td><td class="px-5 py-3 text-gray-500">ใช้กับ slugify / encode header</td></tr>
+              <tr><td class="px-5 py-3 font-medium">Web server</td><td class="px-5 py-3">Apache + mod_rewrite</td><td class="px-5 py-3 text-gray-500">หรือ <code class="bg-gray-100 px-1 rounded text-xs">php -S</code> สำหรับ dev</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-sm text-gray-500 mt-3">ไม่ต้องติดตั้ง Composer, ไม่ต้อง import database — ระบบเตรียมทุกอย่างให้เอง</p>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">ขั้นตอนการติดตั้ง</h2>
+        <div class="space-y-4">
+          <div class="flex gap-4 bg-white rounded-xl border border-gray-200 p-5">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-700 text-white rounded-full flex items-center justify-center font-bold">1</div>
+            <div>
+              <h3 class="font-bold mb-1">ดาวน์โหลดหรือ clone โปรเจกต์</h3>
+              <pre class="bg-gray-900 text-green-300 rounded-lg p-4 text-sm overflow-x-auto mt-2"><code>git clone https://github.com/nasmees/fatoni-green.git myapp
+cd myapp</code></pre>
+            </div>
+          </div>
+          <div class="flex gap-4 bg-white rounded-xl border border-gray-200 p-5">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-700 text-white rounded-full flex items-center justify-center font-bold">2</div>
+            <div>
+              <h3 class="font-bold mb-1">วางใน web root หรือรัน built-in server</h3>
+              <pre class="bg-gray-900 text-green-300 rounded-lg p-4 text-sm overflow-x-auto mt-2"><code># Apache: วางโฟลเดอร์ใน htdocs/www แล้วเปิด /myapp/
+# หรือ local dev:
+php -S localhost:8000 -t .</code></pre>
+            </div>
+          </div>
+          <div class="flex gap-4 bg-white rounded-xl border border-gray-200 p-5">
+            <div class="flex-shrink-0 w-10 h-10 bg-primary-700 text-white rounded-full flex items-center justify-center font-bold">3</div>
+            <div>
+              <h3 class="font-bold mb-1">เปิดเว็บและเข้าสู่ระบบ</h3>
+              <p class="text-sm text-gray-500">เปิด <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">http://localhost:8000</code> — ครั้งแรกระบบจะสร้าง <code class="bg-gray-100 px-1.5 py-0.5 rounded text-xs">database/app.sqlite</code> + schema + admin ให้อัตโนมัติ</p>
+              <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm mt-3">
+                <p class="font-semibold text-amber-800 mb-1">บัญชีเริ่มต้น</p>
+                <p class="font-mono text-amber-900">username: <b>admin</b> &nbsp;·&nbsp; password: <b>admin123</b></p>
+                <p class="text-amber-700 text-xs mt-2">⚠️ เปลี่ยนรหัสผ่านทันทีหลัง deploy — ทำได้ที่หน้า /profile หรือ /users</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">สิ่งที่เกิดขึ้นอัตโนมัติครั้งแรกที่รัน</h2>
+        <div class="bg-white rounded-xl border border-gray-200 p-5 text-sm text-gray-600 space-y-2">
+          <p>ใน <code class="bg-gray-100 px-1 rounded text-xs">app/core/bootstrap.php</code>:</p>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>สร้างไฟล์ <code class="bg-gray-100 px-1 rounded text-xs">database/app.sqlite</code> ถ้ายังไม่มี</li>
+            <li>รัน <code class="bg-gray-100 px-1 rounded text-xs">database/schema.sql</code> (users, admin_logs, contacts, posts, password_resets)</li>
+            <li>Seed บัญชี <code class="bg-gray-100 px-1 rounded text-xs">admin / admin123</code> ถ้าตาราง users ว่าง</li>
+            <li>Ensure ตารางใหม่ + column <code class="bg-gray-100 px-1 rounded text-xs">users.avatar</code> สำหรับ DB เก่า</li>
+          </ol>
+          <p class="text-xs text-gray-400 mt-3">ถ้า seed ไม่สำเร็จ ระบบเขียน error ลง <code class="bg-gray-100 px-1 rounded text-xs">logs/install_error.log</code></p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">โครงสร้างโฟลเดอร์</h2>
+        <pre class="bg-gray-900 text-gray-300 rounded-xl p-5 text-sm overflow-x-auto"><code>myapp/
+├── index.php               # front controller + routes ทั้งหมด
+├── .htaccess               # security headers + rewrite
+├── app/
+│   ├── config/             # config.php, database.php
+│   ├── core/               # bootstrap, Router, Controller, View, Database, Model, Mailer, helpers
+│   ├── controllers/        # Home, Auth, PasswordReset, Dashboard, User, Contact, Post, Log, Profile
+│   ├── models/             # User, AdminLog, Contact, Post
+│   └── views/              # layouts/ + หน้าแต่ละโมดูล
+├── database/schema.sql     # schema ทั้งหมด
+├── uploads/avatars/        # ไฟล์อัปโหลด (ปิด script execution)
+├── tests/run.php           # unit tests
+└── docs/                   # หน้า landing + documentation site นี้</code></pre>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('-translate-x-full');
+  document.getElementById('overlay').classList.toggle('hidden');
+}
+lucide.createIcons();
+</script>
+</body>
+</html>

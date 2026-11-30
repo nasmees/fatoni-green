@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โมดูล & หน้าเว็บ — Fatoni Green Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { primary: {
+      50:'#f0f9f4',100:'#dcf2e7',200:'#b9e4d0',300:'#8dd3b4',400:'#5cb894',
+      500:'#2f9c74',600:'#147a58',700:'#0B5D3B',800:'#094a2f',900:'#063a24',950:'#042a19' } },
+    fontFamily: { sans: ['Noto Sans Thai','sans-serif'], mono: ['JetBrains Mono','monospace'] }
+  }}
+}
+</script>
+<style>body{font-family:'Noto Sans Thai',sans-serif} pre code{font-family:'JetBrains Mono',monospace}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+<div class="flex min-h-screen">
+  <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-200 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="h-16 flex items-center gap-3 px-5 border-b border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-primary-700 rounded-lg flex items-center justify-center">
+          <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-bold text-gray-800">Fatoni <span class="text-primary-700">Docs</span></span>
+      </a>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="home" class="w-4 h-4"></i> ภาพรวม</a>
+      <a href="installation.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="download" class="w-4 h-4"></i> การติดตั้ง</a>
+      <a href="configuration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="settings" class="w-4 h-4"></i> การตั้งค่า</a>
+      <a href="modules.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-primary-50 text-primary-700"><i data-lucide="layout-grid" class="w-4 h-4"></i> โมดูล & หน้าเว็บ</a>
+      <a href="auth-security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="shield-check" class="w-4 h-4"></i> Auth & Security</a>
+      <a href="deployment.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="rocket" class="w-4 h-4"></i> Deploy</a>
+      <a href="testing.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="flask-conical" class="w-4 h-4"></i> Testing</a>
+    </nav>
+    <div class="p-3 border-t border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-500 hover:bg-gray-50 hover:text-gray-800"><i data-lucide="arrow-left" class="w-4 h-4"></i> กลับหน้า Landing</a>
+    </div>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+  <div class="flex-1 lg:pl-64">
+    <header class="h-16 bg-white border-b border-gray-200 flex items-center gap-4 px-4 lg:px-8 sticky top-0 z-30">
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100"><i data-lucide="menu" class="w-5 h-5 text-gray-600"></i></button>
+      <h1 class="text-lg font-semibold text-gray-800">โมดูล & หน้าเว็บ</h1>
+    </header>
+    <main class="p-4 lg:p-8 max-w-4xl space-y-8">
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">โมดูลที่มีให้แล้ว</h2>
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+              <tr><th class="px-5 py-3 text-left">โมดูล</th><th class="px-5 py-3 text-left">Route</th><th class="px-5 py-3 text-left">คำอธิบาย</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr>
+                <td class="px-5 py-3 font-medium">หน้าแรก (public)</td>
+                <td class="px-5 py-3 font-mono text-xs">/</td>
+                <td class="px-5 py-3 text-gray-500">hero, features, CTA, contact form — layout public.php</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium">Auth</td>
+                <td class="px-5 py-3 font-mono text-xs">/login /logout /forgot-password /reset-password</td>
+                <td class="px-5 py-3 text-gray-500">login, logout, password reset ผ่านอีเมล</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium">Dashboard</td>
+                <td class="px-5 py-3 font-mono text-xs">/dashboard</td>
+                <td class="px-5 py-3 text-gray-500">stat cards (users, contacts ใหม่, posts) + ผู้ใช้ล่าสุด</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium">ผู้ใช้</td>
+                <td class="px-5 py-3 font-mono text-xs">/users</td>
+                <td class="px-5 py-3 text-gray-500">CRUD + search/filter/pagination + export CSV (admin only)</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium">บทความ</td>
+                <td class="px-5 py-3 font-mono text-xs">/posts</td>
+                <td class="px-5 py-3 text-gray-500">content CRUD — slug auto-gen, draft/published (login ทุก role)</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium">ข้อความติดต่อ</td>
+                <td class="px-5 py-3 font-mono text-xs">/contacts</td>
+                <td class="px-5 py-3 text-gray-500">inbox จากฟอร์มหน้าบ้าน — search, status workflow, pagination</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium">Activity Log</td>
+                <td class="px-5 py-3 font-mono text-xs">/logs</td>
+                <td class="px-5 py-3 text-gray-500">audit log ทั้งหมด filter ตาม action (admin only)</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium">โปรไฟล์</td>
+                <td class="px-5 py-3 font-mono text-xs">/profile</td>
+                <td class="px-5 py-3 text-gray-500">แก้ข้อมูลตัวเอง, เปลี่ยนรหัสผ่าน, อัปโหลด avatar</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">Layouts ทั้ง 3 แบบ</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center mb-3"><i data-lucide="globe" class="w-5 h-5 text-primary-700"></i></div>
+            <h3 class="font-bold text-sm">public.php</h3>
+            <p class="text-xs text-gray-500 mt-1">navbar + footer สำหรับหน้าบ้าน ไม่ต้อง login — render ด้วย <code class="bg-gray-100 px-1 rounded">'public'</code></p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center mb-3"><i data-lucide="layout-dashboard" class="w-5 h-5 text-primary-700"></i></div>
+            <h3 class="font-bold text-sm">app.php</h3>
+            <p class="text-xs text-gray-500 mt-1">sidebar + topbar สำหรับ admin — render ด้วย <code class="bg-gray-100 px-1 rounded">'app'</code> (default)</p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <div class="w-10 h-10 bg-primary-50 rounded-lg flex items-center justify-center mb-3"><i data-lucide="key-round" class="w-5 h-5 text-primary-700"></i></div>
+            <h3 class="font-bold text-sm">guest.php</h3>
+            <p class="text-xs text-gray-500 mt-1">การ์ด centered สำหรับ login/forgot/reset — render ด้วย <code class="bg-gray-100 px-1 rounded">'guest'</code></p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">เพิ่มโมดูลใหม่ใน 5 ขั้นตอน</h2>
+        <div class="space-y-4">
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <p class="font-bold text-sm mb-2"><span class="text-primary-700">1.</span> สร้าง Model</p>
+            <p class="text-sm text-gray-500">สร้าง <code class="bg-gray-100 px-1 rounded text-xs">app/models/Thing.php</code> extends <code class="bg-gray-100 px-1 rounded text-xs">App\Core\Model</code> — set <code class="bg-gray-100 px-1 rounded text-xs">$table</code> + <code class="bg-gray-100 px-1 rounded text-xs">$fillable</code></p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <p class="font-bold text-sm mb-2"><span class="text-primary-700">2.</span> สร้าง Controller</p>
+            <p class="text-sm text-gray-500">สร้าง <code class="bg-gray-100 px-1 rounded text-xs">app/controllers/ThingController.php</code> extends <code class="bg-gray-100 px-1 rounded text-xs">App\Core\Controller</code> — ใช้ <code class="bg-gray-100 px-1 rounded text-xs">$this->requireAuth()</code> / <code class="bg-gray-100 px-1 rounded text-xs">requireAdmin()</code> / <code class="bg-gray-100 px-1 rounded text-xs">verifyCsrfOrAbort()</code> ตามต้องการ</p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <p class="font-bold text-sm mb-2"><span class="text-primary-700">3.</span> สร้าง Views</p>
+            <p class="text-sm text-gray-500">สร้าง <code class="bg-gray-100 px-1 rounded text-xs">app/views/things/index.php</code> + <code class="bg-gray-100 px-1 rounded text-xs">form.php</code> — ใช้ <code class="bg-gray-100 px-1 rounded text-xs">csrf_field()</code>, <code class="bg-gray-100 px-1 rounded text-xs">url()</code>, <code class="bg-gray-100 px-1 rounded text-xs">e()</code>, <code class="bg-gray-100 px-1 rounded text-xs">format_date()</code></p>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <p class="font-bold text-sm mb-2"><span class="text-primary-700">4.</span> เพิ่ม route ใน index.php</p>
+            <pre class="bg-gray-900 text-green-300 rounded-lg p-4 text-sm overflow-x-auto mt-2"><code>$router->get('/things', function () {
+    (new \App\Controllers\ThingController())->index();
+});
+$router->post('/things', function () {
+    (new \App\Controllers\ThingController())->store();
+});
+$router->get('/things/{id}/edit', function ($id) {
+    (new \App\Controllers\ThingController())->edit($id);
+});
+$router->post('/things/{id}/delete', function ($id) {
+    (new \App\Controllers\ThingController())->destroy($id);
+});</code></pre>
+          </div>
+          <div class="bg-white rounded-xl border border-gray-200 p-5">
+            <p class="font-bold text-sm mb-2"><span class="text-primary-700">5.</span> เพิ่มตาราง + เมนู</p>
+            <p class="text-sm text-gray-500">เพิ่ม <code class="bg-gray-100 px-1 rounded text-xs">CREATE TABLE</code> ใน <code class="bg-gray-100 px-1 rounded text-xs">database/schema.sql</code> + เพิ่ม <code class="bg-gray-100 px-1 rounded text-xs">CREATE TABLE IF NOT EXISTS</code> ใน ensure-block ของ <code class="bg-gray-100 px-1 rounded text-xs">bootstrap.php</code> (สำหรับ DB เก่า) + เพิ่ม nav item ใน <code class="bg-gray-100 px-1 rounded text-xs">app/views/layouts/app.php</code></p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-3">ตัวอย่างการ query + pagination</h2>
+        <pre class="bg-gray-900 text-gray-300 rounded-xl p-5 text-sm overflow-x-auto"><code>// ใน controller
+$db = (new Thing())->getDb();
+$sql = 'SELECT * FROM things WHERE 1=1';
+$params = [];
+if ($q !== '') { $sql .= ' AND name LIKE ?'; $params[] = "%$q%"; }
+$sql .= ' ORDER BY created_at DESC';
+$items = $db->paginate($sql, $params, 15, $page);
+// $items = ['items'=>[], 'total'=>int, 'per_page'=>int, 'current_page'=>int, 'last_page'=>int]</code></pre>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('-translate-x-full');
+  document.getElementById('overlay').classList.toggle('hidden');
+}
+lucide.createIcons();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>การตั้งค่า — Fatoni Green Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { primary: {
+      50:'#f0f9f4',100:'#dcf2e7',200:'#b9e4d0',300:'#8dd3b4',400:'#5cb894',
+      500:'#2f9c74',600:'#147a58',700:'#0B5D3B',800:'#094a2f',900:'#063a24',950:'#042a19' } },
+    fontFamily: { sans: ['Noto Sans Thai','sans-serif'], mono: ['JetBrains Mono','monospace'] }
+  }}
+}
+</script>
+<style>body{font-family:'Noto Sans Thai',sans-serif} pre code{font-family:'JetBrains Mono',monospace}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+<div class="flex min-h-screen">
+  <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-200 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="h-16 flex items-center gap-3 px-5 border-b border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-primary-700 rounded-lg flex items-center justify-center">
+          <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-bold text-gray-800">Fatoni <span class="text-primary-700">Docs</span></span>
+      </a>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="home" class="w-4 h-4"></i> ภาพรวม</a>
+      <a href="installation.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="download" class="w-4 h-4"></i> การติดตั้ง</a>
+      <a href="configuration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-primary-50 text-primary-700"><i data-lucide="settings" class="w-4 h-4"></i> การตั้งค่า</a>
+      <a href="modules.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="layout-grid" class="w-4 h-4"></i> โมดูล & หน้าเว็บ</a>
+      <a href="auth-security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="shield-check" class="w-4 h-4"></i> Auth & Security</a>
+      <a href="deployment.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="rocket" class="w-4 h-4"></i> Deploy</a>
+      <a href="testing.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="flask-conical" class="w-4 h-4"></i> Testing</a>
+    </nav>
+    <div class="p-3 border-t border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-500 hover:bg-gray-50 hover:text-gray-800"><i data-lucide="arrow-left" class="w-4 h-4"></i> กลับหน้า Landing</a>
+    </div>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+  <div class="flex-1 lg:pl-64">
+    <header class="h-16 bg-white border-b border-gray-200 flex items-center gap-4 px-4 lg:px-8 sticky top-0 z-30">
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100"><i data-lucide="menu" class="w-5 h-5 text-gray-600"></i></button>
+      <h1 class="text-lg font-semibold text-gray-800">การตั้งค่า</h1>
+    </header>
+    <main class="p-4 lg:p-8 max-w-4xl space-y-8">
+
+      <div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-1">ไฟล์ config ทั้งหมด</h2>
+        <p class="text-sm text-gray-500 mb-4">ระบบมี config 2 ไฟล์ — <code class="bg-gray-100 px-1 rounded text-xs">app/config/config.php</code> (ทั่วไป) และ <code class="bg-gray-100 px-1 rounded text-xs">app/config/database.php</code> (database)</p>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold text-gray-900 mb-3">app/config/config.php</h3>
+        <pre class="bg-gray-900 text-gray-300 rounded-xl p-5 text-sm overflow-x-auto"><code>&lt;?php
+return [
+    'app_name' =&gt; 'PHP MVC Starter',   // ชื่อแอป — แสดงบน navbar/title/footer
+    'app_url' =&gt; '',                  // เว้นว่าง ปล่อยให้ระบบ detect เอง
+    'timezone' =&gt; 'Asia/Bangkok',     // timezone ของ PHP date()
+    'session_name' =&gt; 'app_session',  // ชื่อ session cookie
+    'mail_to' =&gt; '',                  // อีเมลรับแจ้งเตือน contact form (ว่าง = ใช้อีเมล admin คนแรก)
+    'mail_from' =&gt; 'noreply@example.com',
+    'mail_from_name' =&gt; 'PHP MVC Starter',
+];</code></pre>
+        <div class="mt-4 bg-white rounded-xl border border-gray-200 overflow-hidden">
+          <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-gray-500 text-xs uppercase">
+              <tr><th class="px-5 py-3 text-left">Key</th><th class="px-5 py-3 text-left">คำอธิบาย</th></tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-sm">
+              <tr><td class="px-5 py-3 font-mono text-xs">app_name</td><td class="px-5 py-3 text-gray-600">ชื่อที่แสดงบนเว็บ/admin — ควรเปลี่ยนตามโปรเจกต์</td></tr>
+              <tr><td class="px-5 py-3 font-mono text-xs">timezone</td><td class="px-5 py-3 text-gray-600">ตั้งตามประเทศที่ใช้งาน เช่น <code class="bg-gray-100 px-1 rounded text-xs">Asia/Bangkok</code></td></tr>
+              <tr><td class="px-5 py-3 font-mono text-xs">mail_to</td><td class="px-5 py-3 text-gray-600">ปลายทางอีเมลแจ้งเตือน — ถ้าว่างระบบจะใช้ email ของ admin คนแรกที่มี</td></tr>
+              <tr><td class="px-5 py-3 font-mono text-xs">mail_from</td><td class="px-5 py-3 text-gray-600">From address ของเมลที่ระบบส่ง — ควรเป็นโดเมนจริงเพื่อไม่ให้เข้า spam</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold text-gray-900 mb-3">app/config/database.php</h3>
+        <pre class="bg-gray-900 text-gray-300 rounded-xl p-5 text-sm overflow-x-auto"><code>&lt;?php
+return [
+    'db_type' =&gt; 'sqlite',
+    'db_path' =&gt; dirname(__DIR__, 2) . '/database/app.sqlite',
+];</code></pre>
+        <div class="mt-4 bg-white rounded-xl border border-gray-200 p-5 text-sm text-gray-600 space-y-2">
+          <p><strong class="text-gray-800">db_path</strong> — path ไปยังไฟล์ SQLite ปรับได้ถ้าอยากเก็บนอก web root (แนะนำสำหรับ production)</p>
+          <p class="text-xs text-gray-400">โฟลเดอร์ <code class="bg-gray-100 px-1 rounded">database/</code> ถูก block ไม่ให้เข้าถึงผ่านเว็บอยู่แล้วใน .htaccess</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold text-gray-900 mb-3">เปลี่ยนไปใช้ MySQL</h3>
+        <p class="text-sm text-gray-600 mb-3">Database layer รองรับ SQLite เท่านั้นตอนนี้ — ถ้าจะย้ายไป MySQL ให้แก้ <code class="bg-gray-100 px-1 rounded text-xs">app/core/Database.php</code> constructor ให้รองรับ driver อื่น หรือเขียน adapter ใหม่</p>
+        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-amber-800">
+          หมายเหตุ: schema ใช้ syntax SQLite (เช่น <code class="bg-amber-100 px-1 rounded text-xs">datetime('now','localtime')</code>, AUTOINCREMENT) — ถ้าเปลี่ยน DB ต้องปรับ schema.sql ด้วย
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold text-gray-900 mb-3">Subfolder install</h3>
+        <p class="text-sm text-gray-600">ระบบ detect base path อัตโนมัติจาก <code class="bg-gray-100 px-1 rounded text-xs">SCRIPT_NAME</code> — วางใน <code class="bg-gray-100 px-1 rounded text-xs">/myapp/</code> แล้วทุก URL (<code class="bg-gray-100 px-1 rounded text-xs">url()</code>) จะมี prefix ให้เอง ไม่ต้องตั้งค่าอะไร</p>
+        <p class="text-sm text-gray-600 mt-2">ข้อจำกัด: <code class="bg-gray-100 px-1 rounded text-xs">.htaccess</code> ใช้ <code class="bg-gray-100 px-1 rounded text-xs">RewriteBase /</code> — ถ้า subfolder ลึกกว่า 1 ชั้นให้แก้เป็น <code class="bg-gray-100 px-1 rounded text-xs">RewriteBase /myapp/</code></p>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold text-gray-900 mb-3">อัปโหลดไฟล์</h3>
+        <p class="text-sm text-gray-600">avatar เก็บที่ <code class="bg-gray-100 px-1 rounded text-xs">uploads/avatars/</code> — โฟลเดอร์นี้มี <code class="bg-gray-100 px-1 rounded text-xs">.htaccess</code> ปิด script execution อยู่แล้ว เพิ่ม upload field ใหม่ให้ใช้ pattern เดียวกับ <code class="bg-gray-100 px-1 rounded text-xs">ProfileController::avatar()</code> (getimagesize + whitelist mime + size limit)</p>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-bold text-gray-900 mb-3">เปลี่ยนสี theme</h3>
+        <p class="text-sm text-gray-600">แก้ชุดสี <code class="bg-gray-100 px-1 rounded text-xs">primary</code> ใน <code class="bg-gray-100 px-1 rounded text-xs">tailwind.config</code> ภายใน layouts ทั้ง 3 ไฟล์: <code class="bg-gray-100 px-1 rounded text-xs">app/views/layouts/*.php</code> — ตอนนี้คือเขียว <code class="bg-gray-100 px-1 rounded text-xs">#0B5D3B</code></p>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('-translate-x-full');
+  document.getElementById('overlay').classList.toggle('hidden');
+}
+lucide.createIcons();
+</script>
+</body>
+</html>
