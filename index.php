@@ -6,9 +6,12 @@ use App\Core\Router;
 $router = new Router();
 $router->setBasePath(function_exists('app_base_path') ? app_base_path() : '');
 
+// Public site
 $router->get('/', function () {
-    header('Location: ' . url('/dashboard'));
-    exit;
+    (new \App\Controllers\HomeController())->index();
+});
+$router->get('/home', function () {
+    (new \App\Controllers\HomeController())->index();
 });
 
 // Auth

@@ -6,6 +6,8 @@ class View
     private $viewPath;
     private $data = [];
     private $layout = 'app';
+    /** @var array */
+    public $config = [];
 
     public function __construct($viewPath, array $data = [])
     {
@@ -26,6 +28,9 @@ class View
 
     public function render()
     {
+        if (empty($this->config)) {
+            $this->config = require dirname(__DIR__) . '/config/config.php';
+        }
         $content = $this->renderPartial($this->viewPath);
         $layoutFile = dirname(__DIR__, 2) . '/app/views/layouts/' . $this->layout . '.php';
 
