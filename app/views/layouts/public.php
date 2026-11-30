@@ -81,6 +81,27 @@ if ($currentPath === '') $currentPath = '/';
     </nav>
 
     <main>
+        <?php
+        $flashSuccess = $_SESSION['_flash']['success'] ?? null;
+        $flashError = $_SESSION['_flash']['error'] ?? null;
+        unset($_SESSION['_flash']['success'], $_SESSION['_flash']['error']);
+        ?>
+        <?php if ($flashSuccess): ?>
+            <div class="max-w-4xl mx-auto px-4 pt-20">
+                <div class="flex items-center gap-2 p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">
+                    <i data-lucide="check-circle" class="w-4 h-4 flex-shrink-0"></i>
+                    <?= e($flashSuccess) ?>
+                </div>
+            </div>
+        <?php endif; ?>
+        <?php if ($flashError): ?>
+            <div class="max-w-4xl mx-auto px-4 pt-20">
+                <div class="flex items-center gap-2 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+                    <i data-lucide="alert-circle" class="w-4 h-4 flex-shrink-0"></i>
+                    <?= e($flashError) ?>
+                </div>
+            </div>
+        <?php endif; ?>
         <?= $content ?>
     </main>
 

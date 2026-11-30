@@ -41,9 +41,15 @@ $status = $status ?? '';
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
         <h2 class="font-semibold text-gray-800">ผู้ใช้ <span class="text-sm font-normal text-gray-400">(<?= number_format($users['total']) ?> รายการ)</span></h2>
-        <a href="<?= e(url('/users/create')) ?>" class="bg-primary-700 hover:bg-primary-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
-            <i data-lucide="user-plus" class="w-4 h-4"></i> เพิ่มผู้ใช้
-        </a>
+        <div class="flex items-center gap-2">
+            <a href="<?= e(url('/users/export?' . http_build_query(array_filter(['q' => $q, 'role' => $role, 'status' => $status])))) ?>"
+               class="border border-gray-300 hover:bg-gray-50 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+                <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+            </a>
+            <a href="<?= e(url('/users/create')) ?>" class="bg-primary-700 hover:bg-primary-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2">
+                <i data-lucide="user-plus" class="w-4 h-4"></i> เพิ่มผู้ใช้
+            </a>
+        </div>
     </div>
 
     <?php if (empty($users['items'])): ?>

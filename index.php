@@ -13,6 +13,9 @@ $router->get('/', function () {
 $router->get('/home', function () {
     (new \App\Controllers\HomeController())->index();
 });
+$router->post('/contact', function () {
+    (new \App\Controllers\HomeController())->contact();
+});
 
 // Auth
 $router->get('/login', function () {
@@ -48,6 +51,53 @@ $router->post('/users/{id}', function ($id) {
 });
 $router->post('/users/{id}/delete', function ($id) {
     (new \App\Controllers\UserController())->destroy($id);
+});
+$router->get('/users/export', function () {
+    (new \App\Controllers\UserController())->export();
+});
+
+// Contacts (ข้อความจากฟอร์มหน้าบ้าน)
+$router->get('/contacts', function () {
+    (new \App\Controllers\ContactController())->index();
+});
+$router->post('/contacts/{id}/status', function ($id) {
+    (new \App\Controllers\ContactController())->updateStatus($id);
+});
+$router->post('/contacts/{id}/delete', function ($id) {
+    (new \App\Controllers\ContactController())->destroy($id);
+});
+
+// Posts (ตัวอย่างโมดูล content — search/filter/pagination/CRUD)
+$router->get('/posts', function () {
+    (new \App\Controllers\PostController())->index();
+});
+$router->get('/posts/create', function () {
+    (new \App\Controllers\PostController())->create();
+});
+$router->post('/posts', function () {
+    (new \App\Controllers\PostController())->store();
+});
+$router->get('/posts/{id}/edit', function ($id) {
+    (new \App\Controllers\PostController())->edit($id);
+});
+$router->post('/posts/{id}', function ($id) {
+    (new \App\Controllers\PostController())->update($id);
+});
+$router->post('/posts/{id}/delete', function ($id) {
+    (new \App\Controllers\PostController())->destroy($id);
+});
+
+// Activity log (admin only — enforced ใน controller)
+$router->get('/logs', function () {
+    (new \App\Controllers\LogController())->index();
+});
+
+// Profile (user แก้ข้อมูลตัวเอง)
+$router->get('/profile', function () {
+    (new \App\Controllers\ProfileController())->edit();
+});
+$router->post('/profile', function () {
+    (new \App\Controllers\ProfileController())->update();
 });
 
 $router->notFound(function () {

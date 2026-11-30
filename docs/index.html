@@ -215,8 +215,8 @@
         <div class="w-11 h-11 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
           <svg class="w-5 h-5 text-primary-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
         </div>
-        <h3 class="font-bold mb-1.5">ตัวอย่าง CRUD พร้อมแก้</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">โมดูล users (search/filter/pagination/create/edit/delete) เป็นแม่แบบให้ลอกไปทำโมดูลอื่นได้ทันที</p>
+        <h3 class="font-bold mb-1.5">โมดูลตัวอย่างครบชุด</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">users (search/filter/pagination/CSV export), posts (content CRUD + slug), contacts (ฟอร์มหน้าบ้าน → admin inbox) — ลอกไปทำโมดูลอื่นได้ทันที</p>
       </div>
     </div>
   </div>
@@ -281,11 +281,11 @@ php -S localhost:8000 -t .</code></pre>
 │   │   ├── DatabaseManager.php<span class="text-gray-500"># shared PDO singleton</span>
 │   │   ├── Model.php          <span class="text-gray-500"># base model (fillable CRUD)</span>
 │   │   └── helpers.php        <span class="text-gray-500"># url() e() csrf_field() ...</span>
-│   ├── controllers/           <span class="text-gray-500"># Home · Auth · Dashboard · User</span>
-│   ├── models/                <span class="text-gray-500"># User · AdminLog</span>
+│   ├── controllers/           <span class="text-gray-500"># Home · Auth · Dashboard · User · Contact · Post · Log · Profile</span>
+│   ├── models/                <span class="text-gray-500"># User · AdminLog · Contact · Post</span>
 │   └── views/
 │       ├── layouts/           <span class="text-gray-500"># public (เว็บ) · app (admin) · guest (login)</span>
-│       ├── home/ auth/ dashboard/ users/
+│       ├── home/ auth/ dashboard/ users/ contacts/ posts/ logs/ profile/
 └── database/schema.sql</code></pre>
     </div>
 

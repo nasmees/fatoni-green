@@ -17,6 +17,8 @@ class DashboardController extends Controller
             'total_users' => (int) ($db->fetchOne("SELECT COUNT(*) c FROM users")['c'] ?? 0),
             'active_users' => (int) ($db->fetchOne("SELECT COUNT(*) c FROM users WHERE status = 'active'")['c'] ?? 0),
             'admins' => (int) ($db->fetchOne("SELECT COUNT(*) c FROM users WHERE role = 'admin'")['c'] ?? 0),
+            'new_contacts' => (int) ($db->fetchOne("SELECT COUNT(*) c FROM contacts WHERE status = 'new'")['c'] ?? 0),
+            'posts' => (int) ($db->fetchOne("SELECT COUNT(*) c FROM posts")['c'] ?? 0),
         ];
 
         $recent = $db->fetchAll('SELECT id, username, name, role, status, last_login_at, created_at FROM users ORDER BY created_at DESC LIMIT 5');

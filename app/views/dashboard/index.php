@@ -3,7 +3,7 @@
 $stats = $stats ?? [];
 $recent = $recent ?? [];
 ?>
-<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
     <div class="bg-white rounded-xl border border-gray-200 p-5">
         <div class="flex items-center justify-between">
             <div>
@@ -37,6 +37,28 @@ $recent = $recent ?? [];
             </div>
         </div>
     </div>
+    <a href="<?= e(url('/contacts')) ?>" class="bg-white rounded-xl border border-gray-200 p-5 hover:border-primary-200 hover:shadow transition block">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">ข้อความติดต่อใหม่</p>
+                <p class="text-2xl font-bold text-gray-800 mt-1"><?= number_format($stats['new_contacts'] ?? 0) ?></p>
+            </div>
+            <div class="w-11 h-11 bg-amber-50 rounded-lg flex items-center justify-center">
+                <i data-lucide="mail" class="w-5 h-5 text-amber-600"></i>
+            </div>
+        </div>
+    </a>
+    <a href="<?= e(url('/posts')) ?>" class="bg-white rounded-xl border border-gray-200 p-5 hover:border-primary-200 hover:shadow transition block">
+        <div class="flex items-center justify-between">
+            <div>
+                <p class="text-sm text-gray-500">บทความทั้งหมด</p>
+                <p class="text-2xl font-bold text-gray-800 mt-1"><?= number_format($stats['posts'] ?? 0) ?></p>
+            </div>
+            <div class="w-11 h-11 bg-primary-50 rounded-lg flex items-center justify-center">
+                <i data-lucide="newspaper" class="w-5 h-5 text-primary-700"></i>
+            </div>
+        </div>
+    </a>
 </div>
 
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">

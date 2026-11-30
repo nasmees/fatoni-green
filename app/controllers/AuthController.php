@@ -22,6 +22,19 @@ class AuthController extends Controller
     {
         $this->verifyCsrfOrAbort();
 
+        // Rate limit: ผิดเกิน 5 ครั้งใน 10 นาที → ล็อก 10 นาที
+        $now = time();
+        $attempts = $_SESSION['_login_attempts'] ?? ['count' => 0, 'first' => 0, 'locked_until' => 0];
+        if (($attempts['locked_until'] ?? 0) > $now) {
+            $mins = (int) ceil(($attempts['locked_until'] - $now) / 60);
+            $this->withErrors(['login' => "พยายามเข้าสู่ระบบผิดหลายครั้ง กรุณารออีก {$mins} นาที"]);
+            $this->redirect('/login');
+            return;
+        }
+        if (($attempts['first'] ?? 0) > 0 && ($now - $attempts['first']) > 600) {
+            $attempts = ['count' => 0, 'first' => 0, 'locked_until' => 0];
+        }
+
         $username = trim((string) $this->input('username', ''));
         $password = (string) $this->input('password', '');
 
@@ -29,11 +42,25 @@ class AuthController extends Controller
         $user = $userModel->findByUsername($username);
 
         if (!$user || !password_verify($password, $user['password_hash'])) {
+            $attempts['count'] = ($attempts['count'] ?? 0) + 1;
+            if ($attempts['count'] === 1) {
+                $attempts['first'] = $now;
+            }
+            if ($attempts['count'] >= 5) {
+                $attempts['locked_until'] = $now + 600;
+                $attempts['count'] = 0;
+                $attempts['first'] = 0;
+                AdminLog::log(null, 'login_locked', 'user', null, 'username: ' . $username);
+            }
+            $_SESSION['_login_attempts'] = $attempts;
             AdminLog::log(null, 'login_failed', 'user', null, 'username: ' . $username);
             $this->withErrors(['login' => 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง']);
             $this->redirect('/login');
             return;
         }
+
+        // login สำเร็จ → reset attempts
+        unset($_SESSION['_login_attempts']);
 
         if (($user['status'] ?? 'active') !== 'active') {
             $this->withErrors(['login' => 'บัญชีนี้ถูกระงับการใช้งาน']);

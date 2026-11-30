@@ -114,21 +114,34 @@ $appName = $this->config['app_name'] ?? 'App';
             </div>
         </div>
 
-        <form class="bg-gray-50 border border-gray-200 rounded-xl p-6 space-y-4" onsubmit="event.preventDefault(); alert('ตัวอย่างฟอร์ม — ต่อ backend ภายหลัง');">
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อ</label>
-                <input type="text" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="ชื่อของคุณ">
+        <form method="POST" action="<?= e(url('/contact')) ?>" class="bg-gray-50 border border-gray-200 rounded-xl p-6 space-y-4">
+            <?= csrf_field() ?>
+            <!-- honeypot: ซ่อนจากคน ใช้ดักบอท -->
+            <input type="text" name="website" class="hidden" tabindex="-1" autocomplete="off">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">ชื่อ <span class="text-red-500">*</span></label>
+                    <input type="text" name="name" required value="<?= e($_POST['name'] ?? '') ?>" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="ชื่อของคุณ">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">อีเมล</label>
+                    <input type="email" name="email" value="<?= e($_POST['email'] ?? '') ?>" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="you@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">เบอร์โทร</label>
+                    <input type="text" name="phone" value="<?= e($_POST['phone'] ?? '') ?>" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="08x-xxx-xxxx">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">หัวข้อ</label>
+                    <input type="text" name="subject" value="<?= e($_POST['subject'] ?? '') ?>" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="เช่น สอบถามบริการ">
+                </div>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">อีเมล</label>
-                <input type="email" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="you@example.com">
+                <label class="block text-sm font-medium text-gray-700 mb-1">ข้อความ <span class="text-red-500">*</span></label>
+                <textarea name="message" rows="4" required class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="พิมพ์ข้อความของคุณ..."><?= e($_POST['message'] ?? '') ?></textarea>
             </div>
-            <div>
-                <label class="block text-sm font-medium text-gray-700 mb-1">ข้อความ</label>
-                <textarea rows="4" class="w-full rounded-lg border-gray-300 border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500" placeholder="พิมพ์ข้อความของคุณ..."></textarea>
-            </div>
-            <button type="submit" class="w-full bg-primary-700 hover:bg-primary-800 text-white font-semibold py-2.5 rounded-lg transition">
-                ส่งข้อความ
+            <button type="submit" class="w-full bg-primary-700 hover:bg-primary-800 text-white font-semibold py-2.5 rounded-lg transition flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i> ส่งข้อความ
             </button>
         </form>
     </div>

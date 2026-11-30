@@ -12,8 +12,14 @@ unset($_SESSION['_flash']['success'], $_SESSION['_flash']['error']);
 
 $navItems = $nav ?? [
     ['url' => '/dashboard', 'icon' => 'layout-dashboard', 'label' => 'Dashboard'],
+    ['url' => '/contacts', 'icon' => 'mail', 'label' => 'ข้อความติดต่อ'],
+    ['url' => '/posts', 'icon' => 'newspaper', 'label' => 'บทความ'],
     ['url' => '/users', 'icon' => 'users', 'label' => 'ผู้ใช้'],
 ];
+if (($user['role'] ?? '') === 'admin') {
+    $navItems[] = ['url' => '/logs', 'icon' => 'scroll-text', 'label' => 'Activity Log'];
+}
+$navItems[] = ['url' => '/profile', 'icon' => 'user-circle', 'label' => 'โปรไฟล์'];
 $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
 $base = function_exists('app_base_path') ? app_base_path() : '';
 if ($base !== '' && strpos($currentPath, $base) === 0) {

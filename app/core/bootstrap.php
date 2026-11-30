@@ -103,3 +103,38 @@ if (!file_exists($dbPath)) {
         @file_put_contents($logDir . '/install_error.log', '[' . date('Y-m-d H:i:s') . '] ' . $e->getMessage() . "\n" . $e->getTraceAsString() . "\n", FILE_APPEND);
     }
 }
+
+// Ensure newer tables exist on existing DBs (lightweight migration)
+try {
+    if (extension_loaded('pdo_sqlite') && file_exists($dbPath)) {
+        $pdo = new \PDO('sqlite:' . $dbPath);
+        $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+        $pdo->exec("CREATE TABLE IF NOT EXISTS contacts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            email TEXT,
+            phone TEXT,
+            subject TEXT,
+            message TEXT NOT NULL,
+            status TEXT NOT NULL DEFAULT 'new',
+            ip TEXT,
+            created_at TEXT DEFAULT (datetime('now', 'localtime')),
+            updated_at TEXT DEFAULT (datetime('now', 'localtime'))
+        )");
+        $pdo->exec("CREATE TABLE IF NOT EXISTS posts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            title TEXT NOT NULL,
+            slug TEXT,
+            content TEXT,
+            status TEXT NOT NULL DEFAULT 'draft',
+            created_by INTEGER,
+            created_at TEXT DEFAULT (datetime('now', 'localtime')),
+            updated_at TEXT DEFAULT (datetime('now', 'localtime')),
+            FOREIGN KEY (created_by) REFERENCES users(id)
+        )");
+        $pdo->exec('CREATE INDEX IF NOT EXISTS idx_contacts_status ON contacts(status)');
+        $pdo->exec('CREATE INDEX IF NOT EXISTS idx_posts_status ON posts(status)');
+    }
+} catch (\Throwable $e) {
+    // ignore — schema.sql ยังเป็น source of truth สำหรับ DB ใหม่
+}

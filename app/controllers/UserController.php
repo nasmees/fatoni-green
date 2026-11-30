@@ -176,6 +176,52 @@ class UserController extends Controller
         $this->redirect('/users');
     }
 
+    public function export(): void
+    {
+        $this->requireAdmin();
+
+        $userModel = new User();
+        $db = $userModel->getDb();
+
+        $q = trim((string) $this->request('q', ''));
+        $role = trim((string) $this->request('role', ''));
+        $status = trim((string) $this->request('status', ''));
+
+        $sql = 'SELECT username, name, email, phone, role, status, last_login_at, created_at FROM users WHERE 1=1';
+        $params = [];
+        if ($q !== '') {
+            $sql .= ' AND (username LIKE ? OR name LIKE ? OR email LIKE ? OR phone LIKE ?)';
+            $like = '%' . $q . '%';
+            array_push($params, $like, $like, $like, $like);
+        }
+        if ($role !== '') {
+            $sql .= ' AND role = ?';
+            $params[] = $role;
+        }
+        if ($status !== '') {
+            $sql .= ' AND status = ?';
+            $params[] = $status;
+        }
+        $sql .= ' ORDER BY created_at DESC';
+
+        $rows = $db->fetchAll($sql, $params);
+
+        AdminLog::log((int) $_SESSION['user_id'], 'user_export', 'user', null, count($rows) . ' rows');
+
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="users-' . date('Ymd-His') . '.csv"');
+
+        $out = fopen('php://output', 'w');
+        // BOM ให้ Excel เปิดภาษาไทยถูกต้อง
+        fwrite($out, "\xEF\xBB\xBF");
+        fputcsv($out, ['username', 'name', 'email', 'phone', 'role', 'status', 'last_login_at', 'created_at']);
+        foreach ($rows as $r) {
+            fputcsv($out, $r);
+        }
+        fclose($out);
+        exit;
+    }
+
     private function countActiveAdmins(): int
     {
         return (int) ((new User())->getDb()->fetchOne("SELECT COUNT(*) c FROM users WHERE role = 'admin' AND status = 'active'")['c'] ?? 0);
