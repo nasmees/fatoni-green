@@ -28,6 +28,20 @@ $router->get('/logout', function () {
     (new \App\Controllers\AuthController())->logout();
 });
 
+// Password reset
+$router->get('/forgot-password', function () {
+    (new \App\Controllers\PasswordResetController())->showForgot();
+});
+$router->post('/forgot-password', function () {
+    (new \App\Controllers\PasswordResetController())->sendReset();
+});
+$router->get('/reset-password', function () {
+    (new \App\Controllers\PasswordResetController())->showReset();
+});
+$router->post('/reset-password', function () {
+    (new \App\Controllers\PasswordResetController())->reset();
+});
+
 // Dashboard
 $router->get('/dashboard', function () {
     (new \App\Controllers\DashboardController())->index();
@@ -98,6 +112,9 @@ $router->get('/profile', function () {
 });
 $router->post('/profile', function () {
     (new \App\Controllers\ProfileController())->update();
+});
+$router->post('/profile/avatar', function () {
+    (new \App\Controllers\ProfileController())->avatar();
 });
 
 $router->notFound(function () {

@@ -44,4 +44,8 @@ $errors = $errors ?? [];
         <i data-lucide="log-in" class="w-4 h-4"></i>
         เข้าสู่ระบบ
     </button>
+
+    <div class="text-center">
+        <a href="<?= e(url('/forgot-password')) ?>" class="text-sm text-primary-700 hover:underline">ลืมรหัสผ่าน?</a>
+    </div>
 </form>

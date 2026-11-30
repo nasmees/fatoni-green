@@ -6,7 +6,8 @@
 $title = $page_title ?? ($this->config['app_name'] ?? 'App');
 $errors = $errors ?? [];
 $flashError = $_SESSION['_flash']['error'] ?? null;
-unset($_SESSION['_flash']['error']);
+$flashSuccess = $_SESSION['_flash']['success'] ?? null;
+unset($_SESSION['_flash']['error'], $_SESSION['_flash']['success']);
 ?>
 <!DOCTYPE html>
 <html lang="th">
@@ -60,6 +61,11 @@ unset($_SESSION['_flash']['error']);
             <?php if ($flashError): ?>
                 <div class="mb-4 p-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
                     <?= e($flashError) ?>
+                </div>
+            <?php endif; ?>
+            <?php if ($flashSuccess): ?>
+                <div class="mb-4 p-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">
+                    <?= e($flashSuccess) ?>
                 </div>
             <?php endif; ?>
 

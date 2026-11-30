@@ -75,6 +75,7 @@ class AuthController extends Controller
             'username' => $user['username'],
             'name' => $user['name'],
             'role' => $user['role'],
+            'avatar' => $user['avatar'] ?? null,
         ];
 
         $userModel->touchLogin((int) $user['id']);

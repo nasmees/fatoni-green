@@ -134,6 +134,21 @@ try {
         )");
         $pdo->exec('CREATE INDEX IF NOT EXISTS idx_contacts_status ON contacts(status)');
         $pdo->exec('CREATE INDEX IF NOT EXISTS idx_posts_status ON posts(status)');
+        $pdo->exec("CREATE TABLE IF NOT EXISTS password_resets (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            email TEXT NOT NULL,
+            token_hash TEXT NOT NULL,
+            expires_at TEXT NOT NULL,
+            used_at TEXT,
+            created_at TEXT DEFAULT (datetime('now', 'localtime'))
+        )");
+        $pdo->exec('CREATE INDEX IF NOT EXISTS idx_password_resets_email ON password_resets(email)');
+
+        // เพิ่ม column avatar ใน users ถ้ายังไม่มี (SQLite ไม่มี ADD COLUMN IF NOT EXISTS)
+        $cols = $pdo->query('PRAGMA table_info(users)')->fetchAll(\PDO::FETCH_COLUMN, 1);
+        if (!in_array('avatar', $cols, true)) {
+            $pdo->exec('ALTER TABLE users ADD COLUMN avatar TEXT');
+        }
     }
 } catch (\Throwable $e) {
     // ignore — schema.sql ยังเป็น source of truth สำหรับ DB ใหม่

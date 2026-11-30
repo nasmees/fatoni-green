@@ -81,8 +81,12 @@ if ($currentPath === '') $currentPath = '/';
         </nav>
         <div class="p-3 border-t border-gray-100">
             <div class="flex items-center gap-3 px-2 py-2">
-                <div class="w-9 h-9 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-sm font-bold flex-shrink-0">
-                    <?= e(mb_substr($user['name'] ?? 'U', 0, 1)) ?>
+                <div class="w-9 h-9 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-sm font-bold flex-shrink-0 overflow-hidden">
+                    <?php if (!empty($user['avatar'])): ?>
+                        <img src="<?= e(url($user['avatar'])) ?>" alt="" class="w-full h-full object-cover">
+                    <?php else: ?>
+                        <?= e(mb_substr($user['name'] ?? 'U', 0, 1)) ?>
+                    <?php endif; ?>
                 </div>
                 <div class="min-w-0 flex-1">
                     <div class="text-sm font-medium text-gray-800 truncate"><?= e($user['name'] ?? '') ?></div>

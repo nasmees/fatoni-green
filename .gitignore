@@ -16,3 +16,6 @@ Thumbs.db
 # Env / secrets
 .env
 *.local.php
+uploads/avatars/*
+!uploads/.htaccess
+!uploads/avatars/.gitkeep

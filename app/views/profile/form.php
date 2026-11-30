@@ -1,11 +1,34 @@
 <?php
 /** ฟอร์มแก้ไขโปรไฟล์ตัวเอง — $user = array, $errors = [] */
 $errors = $errors ?? [];
+$avatarUrl = !empty($user['avatar']) ? url($user['avatar']) : null;
 $err = function ($key) use ($errors) {
     return !empty($errors[$key]) ? '<p class="mt-1 text-xs text-red-600">' . e($errors[$key]) . '</p>' : '';
 };
 ?>
-<form method="POST" action="<?= e(url('/profile')) ?>" class="space-y-5">
+<!-- Avatar -->
+<div class="bg-white rounded-xl border border-gray-200 p-5 flex items-center gap-5">
+    <div class="w-20 h-20 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-2xl font-bold overflow-hidden flex-shrink-0">
+        <?php if ($avatarUrl): ?>
+            <img src="<?= e($avatarUrl) ?>" alt="avatar" class="w-full h-full object-cover">
+        <?php else: ?>
+            <?= e(mb_strtoupper(mb_substr($user['name'] ?? 'U', 0, 1))) ?>
+        <?php endif; ?>
+    </div>
+    <div class="flex-1">
+        <h3 class="font-semibold text-gray-800">รูปโปรไฟล์</h3>
+        <p class="text-xs text-gray-400 mb-3">JPG, PNG, GIF, WebP — ไม่เกิน 2MB</p>
+        <form method="POST" action="<?= e(url('/profile/avatar')) ?>" enctype="multipart/form-data" class="flex items-center gap-3">
+            <?= csrf_field() ?>
+            <input type="file" name="avatar" accept="image/jpeg,image/png,image/gif,image/webp" required
+                   class="text-sm text-gray-500 file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-primary-50 file:text-primary-700 file:text-sm file:font-medium hover:file:bg-primary-100">
+            <button type="submit" class="bg-primary-700 hover:bg-primary-800 text-white px-4 py-1.5 rounded-lg text-sm font-medium transition">อัปโหลด</button>
+        </form>
+        <?= $err('avatar') ?>
+    </div>
+</div>
+
+<form method="POST" action="<?= e(url('/profile')) ?>" class="bg-white rounded-xl border border-gray-200 p-5 space-y-5">
     <?= csrf_field() ?>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

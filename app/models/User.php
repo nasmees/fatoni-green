@@ -6,7 +6,7 @@ use App\Core\Model;
 class User extends Model
 {
     protected string $table = 'users';
-    protected array $fillable = ['username', 'password_hash', 'name', 'email', 'phone', 'role', 'status', 'last_login_at'];
+    protected array $fillable = ['username', 'password_hash', 'name', 'email', 'phone', 'role', 'status', 'avatar', 'last_login_at'];
 
     public function findByUsername(string $username): ?array
     {
