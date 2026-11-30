@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Prompts — Fatoni Green Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { primary: {
+      50:'#f0f9f4',100:'#dcf2e7',200:'#b9e4d0',300:'#8dd3b4',400:'#5cb894',
+      500:'#2f9c74',600:'#147a58',700:'#0B5D3B',800:'#094a2f',900:'#063a24',950:'#042a19' } },
+    fontFamily: { sans: ['Noto Sans Thai','sans-serif'], mono: ['JetBrains Mono','monospace'] }
+  }}
+}
+</script>
+<style>body{font-family:'Noto Sans Thai',sans-serif} pre code{font-family:'JetBrains Mono',monospace; white-space:pre-wrap; word-break:break-word}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+<div class="flex min-h-screen">
+  <aside id="sidebar" class="fixed inset-y-0 left-0 w-64 bg-white border-r border-gray-200 z-50 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+    <div class="h-16 flex items-center gap-3 px-5 border-b border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 bg-primary-700 rounded-lg flex items-center justify-center">
+          <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+        </div>
+        <span class="font-bold text-gray-800">Fatoni <span class="text-primary-700">Docs</span></span>
+      </a>
+    </div>
+    <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+      <a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="home" class="w-4 h-4"></i> ภาพรวม</a>
+      <a href="installation.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="download" class="w-4 h-4"></i> การติดตั้ง</a>
+      <a href="configuration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="settings" class="w-4 h-4"></i> การตั้งค่า</a>
+      <a href="modules.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="layout-grid" class="w-4 h-4"></i> โมดูล & หน้าเว็บ</a>
+      <a href="auth-security.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="shield-check" class="w-4 h-4"></i> Auth & Security</a>
+      <a href="deployment.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="rocket" class="w-4 h-4"></i> Deploy</a>
+      <a href="testing.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-50"><i data-lucide="flask-conical" class="w-4 h-4"></i> Testing</a>
+      <a href="prompts.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium bg-primary-50 text-primary-700"><i data-lucide="sparkles" class="w-4 h-4"></i> AI Prompts</a>
+    </nav>
+    <div class="p-3 border-t border-gray-100">
+      <a href="../index.html" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-500 hover:bg-gray-50 hover:text-gray-800"><i data-lucide="arrow-left" class="w-4 h-4"></i> กลับหน้า Landing</a>
+    </div>
+  </aside>
+  <div id="overlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+  <div class="flex-1 lg:pl-64">
+    <header class="h-16 bg-white border-b border-gray-200 flex items-center gap-4 px-4 lg:px-8 sticky top-0 z-30">
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-gray-100"><i data-lucide="menu" class="w-5 h-5 text-gray-600"></i></button>
+      <h1 class="text-lg font-semibold text-gray-800">AI Prompts</h1>
+    </header>
+    <main class="p-4 lg:p-8 max-w-4xl space-y-8">
+
+      <div class="bg-primary-50 border border-primary-200 rounded-xl p-5 text-sm text-primary-900">
+        <p class="font-semibold mb-1">วิธีใช้</p>
+        <p>copy prompt ไปแปะกับ AI (ChatGPT, Claude, Cursor, Copilot) พร้อมแนบโค้ดโปรเจกต์นี้ — prompt ทุกอันออกแบบมาให้ AI <strong>เพิ่มโมดูลตาม pattern เดิม</strong> ของ starter ไม่ใช่เขียนระบบใหม่ จะได้โค้ดที่ maintainable และเข้ากับ convention เดิม (url(), csrf_field(), paginate, requireAuth/requireAdmin)</p>
+      </div>
+
+      <!-- Prompt 0: เริ่มโปรเจกต์ -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-purple-100 text-purple-700 mr-2">เริ่มโปรเจกต์</span>
+            <h3 class="font-bold text-gray-800 inline">แปลง starter เป็นระบบของคุณ</h3>
+          </div>
+          <button onclick="copyPrompt('p0')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p0" class="p-5 text-sm text-gray-700 bg-gray-50"><code>นี่คือ PHP MVC starter (ไม่มี framework) ที่มีอยู่แล้ว:
+- app/controllers/, app/models/, app/views/ + layouts 3 แบบ (public/app/guest)
+- helpers: url(), e(), csrf_field(), format_date()
+- Database::paginate(), Model base (fillable), Controller::requireAuth/requireAdmin/verifyCsrfOrAbort
+- ตารางเดิม: users, posts, contacts, admin_logs, password_resets
+
+ช่วยแปลงโปรเจกต์นี้เป็น "ระบบ[ระบุประเภท]" โดย:
+1. เสนอ schema ตารางที่ต้องเพิ่ม (ใส่ใน database/schema.sql + ensure-block ใน bootstrap.php)
+2. สร้าง Model + Controller + Views ตาม pattern ของ posts/contacts ที่มีอยู่
+3. เพิ่ม routes ใน index.php
+4. เพิ่มเมนูใน app/views/layouts/app.php
+5. อธิบายสิ่งที่ต้องแก้ในหน้า public (app/views/home/) ถ้าต้องแสดงข้อมูลหน้าบ้าน
+
+อย่าแก้ core files (Router, Controller, Database, View, bootstrap) ยกเว้นเพิ่มตารางใน ensure-block</code></pre>
+      </div>
+
+      <!-- Prompt 1: ระบบจองคิว/นัดหมาย -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700 mr-2">ยอดนิยม</span>
+            <h3 class="font-bold text-gray-800 inline">ระบบจองคิว / นัดหมาย</h3>
+          </div>
+          <button onclick="copyPrompt('p1')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p1" class="p-5 text-sm text-gray-700 bg-gray-50"><code>ช่วยเพิ่มโมดูล "ระบบจองคิว/นัดหมาย" ให้โปรเจกต์นี้:
+
+ข้อมูลที่ต้องเก็บ: ผู้จอง (ชื่อ/เบอร์/อีเมล), บริการ/แพทย์/ห้อง, วันที่-เวลา, สถานะ (pending/confirmed/done/cancelled), หมายเหตุ
+
+ทำตาม pattern โมดูล posts/contacts ที่มีอยู่:
+1. schema: ตาราง bookings + services (หรือตารางเดียวถ้าง่ายกว่า) ใน database/schema.sql + ensure-block bootstrap.php
+2. Models: Booking, Service (fillable)
+3. BookingController: index (filter ตามวันที่/สถานะ + pagination), create/store (เลือกวันเวลา + กัน slot ซ้ำ), edit/update, destroy — admin จัดการ, หน้าบ้านให้ลูกค้าจองผ่านฟอร์ม
+4. Views: admin list/form ตามสไตล์ users/ + public form ใน home หรือหน้า /booking แยก
+5. เพิ่ม route + เมนู sidebar
+
+เงื่อนไข: กัน double-booking (เช็ค slot ซ้ำก่อน insert), แสดงปฏิทิน/ตารางเวลาว่าง, status workflow เหมือน contacts</code></pre>
+      </div>
+
+      <!-- Prompt 2: ระบบคลังสินค้า -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700 mr-2">ยอดนิยม</span>
+            <h3 class="font-bold text-gray-800 inline">ระบบคลังสินค้า / สต็อก</h3>
+          </div>
+          <button onclick="copyPrompt('p2')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p2" class="p-5 text-sm text-gray-700 bg-gray-50"><code>ช่วยเพิ่มโมดูล "ระบบคลังสินค้า/สต็อก" ให้โปรเจกต์นี้:
+
+ข้อมูล: สินค้า (ชื่อ/รหัส/SKU/หมวดหมู่/ราคา/หน่วย), สต็อกคงเหลือ, ประวัติการเคลื่อนไหว (เข้า/ออก/ปรับ)
+
+ทำตาม pattern posts:
+1. schema: products, product_categories, stock_movements ใน schema.sql + bootstrap ensure-block
+2. Models: Product, Category, StockMovement
+3. ProductController: CRUD + search/filter (ชื่อ/SKU/หมวด/สต็อกต่ำ) + pagination — admin only
+4. หน้า stock movement: ฟอร์มรับเข้า/จ่ายออก ที่อัปเดต stock_qty อัตโนมัติ + บันทึก history
+5. Dashboard: เพิ่ม stat card "สินค้าสต็อกต่ำ" + chart ยอดเคลื่อนไหว
+6. routes + เมนู sidebar
+
+สำคัญ: stock_qty ต้องไม่ติดลบ (validate ก่อน update), ทุกการเคลื่อนไหวต้องมี stock_movements record</code></pre>
+      </div>
+
+      <!-- Prompt 3: CRM -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-700 mr-2">ยอดนิยม</span>
+            <h3 class="font-bold text-gray-800 inline">CRM / ระบบจัดการลูกค้า</h3>
+          </div>
+          <button onclick="copyPrompt('p3')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p3" class="p-5 text-sm text-gray-700 bg-gray-50"><code>ช่วยเพิ่มโมดูล "CRM จัดการลูกค้าและดีล" ให้โปรเจกต์นี้:
+
+ข้อมูล: ลูกค้า (ชื่อบริษัท/ผู้ติดต่อ/อีเมล/เบอร์/ที่อยู่), ดีล/โอกาสขาย (ชื่อลูกค้า/มูลค่า/สถานะ pipeline/วันที่คาดปิด/ผู้รับผิดชอบ), กิจกรรม follow-up (note/วันที่/ผล)
+
+ทำตาม pattern users/posts:
+1. schema: customers, deals, activities — relations: deals.customer_id → customers.id
+2. Models: Customer, Deal, Activity
+3. CustomerController: CRUD + search + pagination (admin + role user ใช้ร่วมกัน)
+4. DealController: kanban-style list หรือ table + filter ตามสถานะ + มูลค่ารวม
+5. หน้า customer detail: แสดง deals + activities ของลูกค้านั้น + เพิ่ม activity note
+6. Dashboard: เพิ่ม stat "ดีลที่กำลังเปิด" + "ยอดรวมต่อเดือน"
+7. routes + เมนู
+
+สำคัญ: ใช้ requireAuth() (ไม่ใช่ admin only) เพราะทีมขายทุกคนต้องใช้, log activity สำคัญผ่าน AdminLog::log()</code></pre>
+      </div>
+
+      <!-- Prompt 4: ระบบนักเรียน -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700 mr-2">องค์กร/โรงเรียน</span>
+            <h3 class="font-bold text-gray-800 inline">ระบบจัดการนักเรียน / บุคลากร</h3>
+          </div>
+          <button onclick="copyPrompt('p4')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p4" class="p-5 text-sm text-gray-700 bg-gray-50"><code>ช่วยเพิ่มโมดูล "ระบบจัดการนักเรียน/บุคลากร" ให้โปรเจกต์นี้:
+
+ข้อมูล: นักเรียน/บุคลากร (รหัส/ชื่อ-นามสกุล/ระดับชั้นหรือแผนก/ผู้ปกครอง/เบอร์/ที่อยู่/สถานะ), การลงทะเบียนรายวิชา/รายงาน (optional)
+
+ทำตาม pattern users:
+1. schema: students (หรือ employees), classes/ departments — เลือกตาม use case
+2. Model: Student/Employee + Class/Department
+3. Controller: CRUD + import CSV (ถ้าทำได้) + search/filter + pagination
+4. หน้า public: ฟอร์มสมัคร/ลงทะเบียน (ใช้ pattern contact form — POST + CSRF + honeypot) → บันทึกเป็น status=pending รอ admin อนุมัติ
+5. Admin: หน้าอนุมัติ (เปลี่ยน status pending→active) + พิมพ์รายชื่อ
+6. routes + เมนู + stat card บน dashboard (นักเรียนใหม่เดือนนี้)
+
+สำคัญ: ข้อมูลส่วนตัวต้อง mask บนหน้า public, export CSV ตาม pattern UserController::export</code></pre>
+      </div>
+
+      <!-- Prompt 5: ระบบแจ้งซ่อม -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-700 mr-2">บริการ</span>
+            <h3 class="font-bold text-gray-800 inline">ระบบแจ้งซ่อม / Ticket</h3>
+          </div>
+          <button onclick="copyPrompt('p5')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p5" class="p-5 text-sm text-gray-700 bg-gray-50"><code>ช่วยเพิ่มโมดูล "ระบบแจ้งซ่อม/Ticket" ให้โปรเจกต์นี้:
+
+ข้อมูล: ticket (เลขที่/ผู้แจ้ง/สถานที่/ปัญหา/รูปถ้ามี/status: new→assigned→in_progress→done/cancelled/ผู้รับผิดชอบ/วันที่แจ้ง/ปิดงาน)
+
+ทำตาม pattern contacts + posts:
+1. schema: tickets, ticket_comments (reply/อัปเดตสถานะ)
+2. Models: Ticket, TicketComment
+3. หน้าบ้าน: ฟอร์มแจ้งซ่อม (public, POST + CSRF) → admin เห็นใน inbox
+4. Admin: ticket list + filter ตาม status/ผู้รับผิดชอบ + assign + comment thread + ปิดงาน
+5. Status workflow เหมือน contacts (badge สีตามสถานะ)
+6. routes + เมนู + stat card "ticket ค้าง"
+
+สำคัญ: ทุกการเปลี่ยนสถานะ/comment ให้ AdminLog::log(), ticket number auto (เช่น T-2026-0001)</code></pre>
+      </div>
+
+      <!-- Prompt 6: ระบบลางาน -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700 mr-2">HR</span>
+            <h3 class="font-bold text-gray-800 inline">ระบบลางาน / ขาดงาน / OT</h3>
+          </div>
+          <button onclick="copyPrompt('p6')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p6" class="p-5 text-sm text-gray-700 bg-gray-50"><code>ช่วยเพิ่มโมดูล "ระบบลางาน/ขาดงาน/OT" ให้โปรเจกต์นี้:
+
+ข้อมูล: leave_requests (พนักงาน/ประเภท: ลา/ลาป่วย/ลาพักร้อน/OT/วันที่เริ่ม-สิ้นสุด/จำนวนวัน/เหตุผล/status: pending→approved/rejected/ผู้อนุมัติ)
+
+ทำตาม pattern:
+1. schema: leave_requests + leave_types (ถ้าต้องการประเภทกำหนดเอง)
+2. Model: LeaveRequest
+3. หน้า user (role=user): ฟอร์มขอลา + ดูรายการของตัวเอง (filter status)
+4. หน้า admin: approve/reject + filter ตามสถานะ/เดือน/แผนก + export CSV
+5. กันลาเกินโควต้า (ถ้ามี field quota ใน employee profile)
+6. routes + เมนู (แยก user view กับ admin view)
+
+สำคัญ: คำนวณวันลาไม่รวมเสาร์-อาทิตย์+วันหยุด (ถ้าต้องการ), role-based: user เห็นเฉพาะของตัวเอง, admin เห็นทั้งหมด</code></pre>
+      </div>
+
+      <!-- Prompt 7: ระบบขาย/ใบเสร็จ -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700 mr-2">ขายของ</span>
+            <h3 class="font-bold text-gray-800 inline">ระบบขาย / ใบเสร็จ / Order</h3>
+          </div>
+          <button onclick="copyPrompt('p7')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p7" class="p-5 text-sm text-gray-700 bg-gray-50"><code>ช่วยเพิ่มโมดูล "ระบบขาย/Order/ใบเสร็จ" ให้โปรเจกต์นี้ (backend POS เบื้องต้น):
+
+ข้อมูล: orders (เลขที่/ลูกค้า/วันที่/ยอดรวม/สถานะ: pending→paid→shipped→done/cancelled), order_items (สินค้า/จำนวน/ราคา/ส่วนลด), payments (optional)
+
+ทำตาม pattern:
+1. schema: orders, order_items — ใช้ products table ถ้ามีอยู่แล้ว
+2. Models: Order, OrderItem
+3. OrderController: สร้าง order (เลือกสินค้า+จำนวน คำนวณยอดรวม), list + filter ตามสถานะ/วันที่, detail view, update status, cancel
+4. หน้า public (optional): หน้าสั่งซื้อ/ตะกร้าอย่างง่าย
+5. ใบเสร็จ: หน้า print view สไตล์ใบเสร็จ (order detail + print CSS)
+6. Dashboard: ยอดขายรายเดือน + top สินค้า
+7. routes + เมนู
+
+สำคัญ: คำนวณยอดรวมฝั่ง server เสมอ (ห้ามเชื่อ client), transaction ตอนสร้าง order+items, stock หักเมื่อ paid</code></pre>
+      </div>
+
+      <!-- Prompt 8: Blog/CMS -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-teal-100 text-teal-700 mr-2">content</span>
+            <h3 class="font-bold text-gray-800 inline">ขยาย posts เป็น Blog/CMS เต็มรูปแบบ</h3>
+          </div>
+          <button onclick="copyPrompt('p8')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p8" class="p-5 text-sm text-gray-700 bg-gray-50"><code>ช่วยขยายโมดูล posts ที่มีอยู่ให้เป็น Blog/CMS เต็มรูปแบบ:
+
+เพิ่ม: categories (หมวดหมู่), tags (optional), featured image (อัปโหลดรูป — ใช้ pattern avatar upload), comments (public ให้คนคอมเมนต์), related posts, slug unique check
+
+ทำตาม pattern ที่มี:
+1. schema: เพิ่มคอลัมน์ posts (featured_image, category_id, views) + ตาราง categories, comments
+2. หน้า public: /blog แสดง list published posts + /blog/{slug} แสดงเนื้อหา + comment form (public POST + CSRF)
+3. Admin: category CRUD + post editor เพิ่มรูป/หมวด + comment moderation (approve/delete)
+4. SEO: meta title/description ต่อ post, slug readable
+5. routes + เมนู (เพิ่ม "หมวดหมู่" ถ้าจำเป็น)
+
+สำคัญ: render content อย่างปลอดภัย (htmlspecialchars หรือ HTMLPurifier — ห้าม echo raw HTML จาก user), comment ต้อง approve ก่อนแสดง (กันสแปม)</code></pre>
+      </div>
+
+      <!-- Prompt 9: เพิ่มโมดูลตาม pattern -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 mr-2">generic</span>
+            <h3 class="font-bold text-gray-800 inline">เพิ่มโมดูลใหม่ตาม pattern เดิม</h3>
+          </div>
+          <button onclick="copyPrompt('p9')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p9" class="p-5 text-sm text-gray-700 bg-gray-50"><code>ช่วยเพิ่มโมดูล "[ชื่อโมดูล]" ให้โปรเจกต์นี้ โดยทำตาม pattern โมดูล posts/contacts ที่มีอยู่ทุกประการ:
+
+ข้อมูลที่ต้องเก็บ: [อธิบาย fields]
+
+ทำครบทุกส่วน:
+1. CREATE TABLE ใน database/schema.sql + ensure-block ใน app/core/bootstrap.php
+2. Model ใน app/models/ (fillable)
+3. Controller ใน app/controllers/ — ใช้ requireAuth()/requireAdmin(), verifyCsrfOrAbort() ทุก POST, flash messages
+4. Views ใน app/views/[module]/ — index (search+filter+pagination เหมือน users/) + form (create/edit)
+5. Routes ใน index.php (GET list/create, POST store, GET edit, POST update, POST delete)
+6. เมนูใน app/views/layouts/app.php
+7. AdminLog::log() ทุก action สำคัญ
+
+อย่าแก้ core files — ทำตาม convention เดิมทั้งหมด</code></pre>
+      </div>
+
+      <!-- Prompt 10: ปรับแต่งตาม use case -->
+      <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div class="px-5 py-3 border-b border-gray-100 flex items-center justify-between">
+          <div>
+            <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600 mr-2">generic</span>
+            <h3 class="font-bold text-gray-800 inline">ปรับหน้า public ให้เข้ากับธุรกิจ</h3>
+          </div>
+          <button onclick="copyPrompt('p10')" class="text-xs font-medium text-primary-700 hover:text-primary-900 border border-primary-200 hover:bg-primary-50 px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span class="lbl">Copy</span>
+          </button>
+        </div>
+        <pre id="p10" class="p-5 text-sm text-gray-700 bg-gray-50"><code>ช่วยปรับหน้า public (app/views/home/index.php + layouts/public.php) ของโปรเจกต์นี้ให้เข้ากับธุรกิจ "[ประเภทธุรกิจ]":
+
+- เปลี่ยน hero: หัวข้อ/คำอธิบาย/CTA ให้ตรงกับธุรกิจ
+- Features section: เปลี่ยน 3 การ์ดเป็นจุดเด่นจริงของธุรกิจ
+- เพิ่ม section ที่จำเป็น (เช่น ราคา, Gallery, ทำไมต้องเรา, FAQ)
+- Contact section: อัปเดตช่องทางติดต่อจริง
+- Contact form: เปลี่ยน subject options หรือเพิ่ม field ที่ธุรกิจต้องการ
+- Navbar: เพิ่มลิงก์ section ใหม่ถ้ามี
+
+ใช้ Tailwind class เดิม + สี primary เดิม อย่าเปลี่ยน layout structure</code></pre>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('-translate-x-full');
+  document.getElementById('overlay').classList.toggle('hidden');
+}
+function copyPrompt(id){
+  const el = document.getElementById(id);
+  const text = el.innerText;
+  const btn = event.currentTarget;
+  const lbl = btn.querySelector('.lbl');
+  const done = () => { lbl.textContent = 'คัดลอกแล้ว ✓'; setTimeout(()=>lbl.textContent='Copy', 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallback());
+  } else { fallback(); }
+  function fallback(){
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+}
+lucide.createIcons();
+</script>
+</body>
+</html>
