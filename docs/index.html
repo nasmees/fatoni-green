@@ -181,14 +181,14 @@
           <svg class="w-5 h-5 text-primary-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
         </div>
         <h3 class="font-bold mb-1.5">Auth + RBAC พร้อมใช้</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">Login/logout, password_hash, session regenerate, role-based access (admin/user) — seed admin ให้อัตโนมัติครั้งแรก</p>
+        <p class="text-sm text-gray-500 leading-relaxed">Login/logout, password_hash, session regenerate, role-based access (admin/user), password reset ผ่านอีเมล, rate limit กัน brute-force</p>
       </div>
       <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg hover:border-primary-200 transition">
         <div class="w-11 h-11 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
           <svg class="w-5 h-5 text-primary-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
         </div>
-        <h3 class="font-bold mb-1.5">CSRF + Audit Log</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">ป้องกัน CSRF ทุก form และ AdminLog บันทึก action สำคัญ (login, CRUD) พร้อม IP — พร้อม deploy จริง</p>
+        <h3 class="font-bold mb-1.5">CSRF + Audit Log + Honeypot</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">ป้องกัน CSRF ทุก form, AdminLog บันทึก action สำคัญพร้อม IP, honeypot กันบอทในฟอร์ม public — พร้อม deploy จริง</p>
       </div>
       <div class="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg hover:border-primary-200 transition">
         <div class="w-11 h-11 bg-primary-50 rounded-lg flex items-center justify-center mb-4">
@@ -216,7 +216,7 @@
           <svg class="w-5 h-5 text-primary-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
         </div>
         <h3 class="font-bold mb-1.5">โมดูลตัวอย่างครบชุด</h3>
-        <p class="text-sm text-gray-500 leading-relaxed">users (search/filter/pagination/CSV export), posts (content CRUD + slug), contacts (ฟอร์มหน้าบ้าน → admin inbox) — ลอกไปทำโมดูลอื่นได้ทันที</p>
+        <p class="text-sm text-gray-500 leading-relaxed">users (CRUD + CSV export), posts (slug + draft/publish), contacts (ฟอร์ม → admin inbox), activity log, profile + avatar upload — ลอกไปทำโมดูลอื่นได้ทันที</p>
       </div>
     </div>
   </div>
@@ -280,12 +280,15 @@ php -S localhost:8000 -t .</code></pre>
 │   │   ├── Database.php       <span class="text-gray-500"># PDO wrapper + paginate()</span>
 │   │   ├── DatabaseManager.php<span class="text-gray-500"># shared PDO singleton</span>
 │   │   ├── Model.php          <span class="text-gray-500"># base model (fillable CRUD)</span>
+│   │   ├── Mailer.php         <span class="text-gray-500"># email + logs/mail.log fallback</span>
 │   │   └── helpers.php        <span class="text-gray-500"># url() e() csrf_field() ...</span>
-│   ├── controllers/           <span class="text-gray-500"># Home · Auth · Dashboard · User · Contact · Post · Log · Profile</span>
+│   ├── controllers/           <span class="text-gray-500"># Home · Auth · PasswordReset · Dashboard · User · Contact · Post · Log · Profile</span>
 │   ├── models/                <span class="text-gray-500"># User · AdminLog · Contact · Post</span>
 │   └── views/
 │       ├── layouts/           <span class="text-gray-500"># public (เว็บ) · app (admin) · guest (login)</span>
 │       ├── home/ auth/ dashboard/ users/ contacts/ posts/ logs/ profile/
+├── uploads/avatars/           <span class="text-gray-500"># ไฟล์อัปโหลด (ปิด script exec)</span>
+├── tests/run.php              <span class="text-gray-500"># unit tests — php tests/run.php</span>
 └── database/schema.sql</code></pre>
     </div>
 
