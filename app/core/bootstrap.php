@@ -1,0 +1,105 @@
+<?php
+// Autoloader (PSR-4 like for App\)
+spl_autoload_register(function ($class) {
+    $prefix = 'App\\';
+    $baseDir = dirname(__DIR__) . '/';
+
+    $len = strlen($prefix);
+    if (strncmp($prefix, $class, $len) !== 0) {
+        return;
+    }
+
+    $relativeClass = substr($class, $len);
+    $parts = explode('\\', $relativeClass);
+    // App\Core\Router -> app/core/Router.php
+    // App\Controllers\UserController -> app/controllers/UserController.php
+    // App\Models\User -> app/models/User.php
+    $file = $baseDir . strtolower($parts[0]) . '/' . $parts[1] . '.php';
+
+    if (file_exists($file)) {
+        require $file;
+    }
+});
+
+// Helpers
+$helpersFile = __DIR__ . '/helpers.php';
+if (file_exists($helpersFile)) {
+    require_once $helpersFile;
+}
+
+// Session cookie params
+if (PHP_VERSION_ID < 70300) {
+    session_set_cookie_params(86400, '/', '', false, true);
+} else {
+    session_set_cookie_params([
+        'lifetime' => 86400,
+        'path' => '/',
+        'domain' => '',
+        'secure' => (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off'),
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+}
+
+$configFile = __DIR__ . '/../config/config.php';
+$config = require $configFile;
+session_name(isset($config['session_name']) ? $config['session_name'] : 'app_session');
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+date_default_timezone_set(isset($config['timezone']) ? $config['timezone'] : 'Asia/Bangkok');
+
+// Auto-create SQLite DB + seed admin ถ้ายังไม่มีข้อมูล
+$dbConfigFile = __DIR__ . '/../config/database.php';
+$dbConfig = require $dbConfigFile;
+$dbPath = isset($dbConfig['db_path']) ? $dbConfig['db_path'] : (dirname(__DIR__, 2) . '/database/app.sqlite');
+
+if (!file_exists($dbPath)) {
+    $dbDir = dirname($dbPath);
+    if (!is_dir($dbDir)) {
+        @mkdir($dbDir, 0777, true);
+    }
+
+    try {
+        if (!extension_loaded('pdo_sqlite')) {
+            throw new \RuntimeException('PDO SQLite extension is not loaded. Please enable pdo_sqlite.');
+        }
+        $pdo = new \PDO('sqlite:' . $dbPath);
+        $pdo->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(\PDO::ATTR_DEFAULT_FETCH_MODE, \PDO::FETCH_ASSOC);
+        $pdo->setAttribute(\PDO::ATTR_TIMEOUT, 5);
+        $pdo->exec('PRAGMA foreign_keys = ON');
+        try {
+            $pdo->exec('PRAGMA journal_mode = WAL');
+        } catch (\Throwable $e) {
+            // ignore
+        }
+
+        $schemaPath = dirname(__DIR__, 2) . '/database/schema.sql';
+        $schema = @file_get_contents($schemaPath);
+        if ($schema !== false && $schema !== '') {
+            $pdo->exec($schema);
+        }
+
+        // Seed admin account (admin / admin123) ถ้าตาราง users ว่าง
+        $count = (int) $pdo->query('SELECT COUNT(*) FROM users')->fetchColumn();
+        if ($count === 0) {
+            $stmt = $pdo->prepare('INSERT INTO users (username, password_hash, name, email, role, status) VALUES (?, ?, ?, ?, ?, ?)');
+            $stmt->execute([
+                'admin',
+                password_hash('admin123', PASSWORD_DEFAULT),
+                'Administrator',
+                'admin@example.com',
+                'admin',
+                'active',
+            ]);
+        }
+    } catch (\Throwable $e) {
+        $logDir = dirname(__DIR__, 2) . '/logs';
+        if (!is_dir($logDir)) {
+            @mkdir($logDir, 0777, true);
+        }
+        @file_put_contents($logDir . '/install_error.log', '[' . date('Y-m-d H:i:s') . '] ' . $e->getMessage() . "\n" . $e->getTraceAsString() . "\n", FILE_APPEND);
+    }
+}

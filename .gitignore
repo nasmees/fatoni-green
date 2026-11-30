@@ -1,0 +1,18 @@
+# SQLite database & runtime files
+/database/*.sqlite
+/database/*.sqlite-*
+/database/*.db
+/logs/
+
+# Dependencies
+/vendor/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Env / secrets
+.env
+*.local.php
